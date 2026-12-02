@@ -26,8 +26,8 @@ export default function Limitations() {
       <h1>Limitations</h1>
       <p>
         What the PR does not cover. Left is a capped simulation of stock React (new request on every
-        retry). Right runs on the PR build. Both sides switch to a cached promise after 1000 calls
-        per id or when you press Stop, so a loop ends. Read the fetch counters.
+        retry). Right runs on the PR build. Both sides reject on purpose after 1000 calls
+        per id or when you press Stop, so a loop ends in an error box. Read the fetch counters.
       </p>
       <Card
         title="Keyed item that moves"

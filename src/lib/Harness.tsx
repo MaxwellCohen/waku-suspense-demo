@@ -1,6 +1,6 @@
 'use client';
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import type { FakeApi } from './fake-api';
+import { Component, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { LoopLimitError, type FakeApi } from './fake-api';
 
 const noop = () => () => {};
 // Fizz (SSR) cannot reuse hooks across suspended attempts, so examples only render in the browser.
@@ -11,22 +11,36 @@ function ClientOnly({ children }: { children: ReactNode }) {
 
 // Updates the DOM directly, not through React state: a React update on every fetch call would
 // re-render the root while a component is suspended and distort what the demo measures.
+// Catches the LoopLimitError that a capped fake API throws; any other error shows its message.
+class LimitBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null };
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+  render() {
+    const { error } = this.state;
+    if (!error) return this.props.children;
+    return (
+      <p className="loop" data-testid="gave-up">
+        {error instanceof LoopLimitError
+          ? error.reason === 'limit'
+            ? `Gave up after ${error.calls} requests (rejected on purpose). Stock React would keep requesting forever.`
+            : `Stopped after ${error.calls} requests. Stock React would keep requesting forever.`
+          : `Error: ${error.message}`}
+      </p>
+    );
+  }
+}
+
 function Counter({ api }: { api: FakeApi }) {
   const counts = useRef<HTMLSpanElement>(null);
   const stop = useRef<HTMLButtonElement>(null);
-  const note = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     const paint = () => {
       const { counts: c, stopped, capped } = api.getStatus();
       const entries = Object.entries(c);
       counts.current!.textContent = entries.length ? entries.map(([id, n]) => `id ${id}: ${n}`).join(' · ') : 'none yet';
       if (stop.current) stop.current.disabled = stopped || capped;
-      const settled = stopped || capped;
-      note.current!.hidden = !settled;
-      note.current!.textContent =
-        stopped && !capped
-          ? 'Stopped: fetchThing now returns a cached promise, so the demo settles.'
-          : `Settled only because fetchThing started returning a cached promise after ${api.limit} calls. Stock React would keep going.`;
     };
     paint();
     return api.subscribe(paint);
@@ -41,7 +55,6 @@ function Counter({ api }: { api: FakeApi }) {
           <button ref={stop} onClick={api.stop} data-testid="stop">Stop</button>
         </>
       )}
-      <p className="loop" data-testid="settled" ref={note} hidden />
     </div>
   );
 }
@@ -57,7 +70,9 @@ export function Harness({
   return (
     <ClientOnly>
       <Counter api={api} />
-      <div className="stage">{children(run)}</div>
+      <div className="stage">
+        <LimitBoundary key={run}>{children(run)}</LimitBoundary>
+      </div>
       <button
         onClick={() => {
           api.reset();

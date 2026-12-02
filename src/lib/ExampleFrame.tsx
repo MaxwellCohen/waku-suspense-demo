@@ -24,7 +24,7 @@ export function ExampleFrame({
       <Compare left={<StockSim variant={stock} />} right={children} />
       <p className="muted small">
         Left: simulated. Stock React throws the hooks away on each retry, so the request is remade
-        every time; each retry waits a few ms so the page stays responsive. Press Stop, or wait for 1000 calls: then fetchThing returns one cached promise and the demo settles.
+        every time; each retry waits a few ms so the page stays responsive. Press Stop, or wait for 1000 calls: then fetchThing rejects on purpose and the demo shows an error box.
         {note ? ` ${note}` : ''}
       </p>
       <h2>Source</h2>

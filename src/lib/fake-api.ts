@@ -1,20 +1,28 @@
 import { useMemo } from 'react';
 
+export class LoopLimitError extends Error {
+  constructor(public calls: number, public reason: 'limit' | 'stop') {
+    super(`fetchThing was called ${calls} times (${reason})`);
+  }
+}
+
 export type Thing = { id: number; text: string };
 
 export type Status = {
   counts: Record<number, number>;
   stopped: boolean; // Stop was pressed
   capped: boolean; // some id reached `limit` calls
+  stoppedAt: Record<number, number>; // counts at the moment Stop was pressed
 };
 
 // A fake async API that counts how often fetchThing() is called.
 // The counter, the Stop flag and the cache live in this closure (module level), not in React,
 // because React throws hooks and state away when a component suspends.
 // Once an id has been called `limit` times, or after stop(), fetchThing returns ONE cached,
-// already-resolved promise for that id, so use() stops suspending and a looping demo settles.
+// already-rejected promise (a LoopLimitError) for that id. It must be the same object every time:
+// a fresh rejected promise would suspend once more on each retry and loop in microtasks.
 export function createFakeApi({ delayMs = 1500, limit = Infinity } = {}) {
-  let status: Status = { counts: {}, stopped: false, capped: false };
+  let status: Status = { counts: {}, stopped: false, capped: false, stoppedAt: {} };
   let cache = new Map<number, Promise<Thing>>();
   const listeners = new Set<() => void>();
   // Listeners only touch the DOM (see Harness Counter). A React update here would re-render the
@@ -29,17 +37,22 @@ export function createFakeApi({ delayMs = 1500, limit = Infinity } = {}) {
     notify();
     if (status.stopped || capped) {
       let p = cache.get(id);
-      if (!p) cache.set(id, (p = Promise.resolve(make(id, delay))));
+      if (!p) {
+        const reason = status.stopped && !capped ? 'stop' : 'limit';
+        p = Promise.reject(new LoopLimitError(reason === 'stop' ? (status.stoppedAt[id] ?? n) : n, reason));
+        p.catch(() => {}); // not an unhandled rejection
+        cache.set(id, p);
+      }
       return p;
     }
     return new Promise((resolve) => setTimeout(() => resolve(make(id, delay)), delay));
   }
   function stop() {
-    status = { ...status, stopped: true };
+    status = { ...status, stopped: true, stoppedAt: status.counts };
     notify();
   }
   function reset() {
-    status = { counts: {}, stopped: false, capped: false };
+    status = { counts: {}, stopped: false, capped: false, stoppedAt: {} };
     cache = new Map();
     notify();
   }

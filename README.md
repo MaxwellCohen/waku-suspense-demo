@@ -29,7 +29,7 @@ In `pnpm dev` the counters read 2 instead of 1 for `useMemo` examples. Waku turn
 - Examples render only in the browser (`ClientOnly` in `src/lib/Harness.tsx`). Server rendering (Fizz) does not reuse hooks, so the server HTML shows a placeholder.
 - React Compiler runs only on `src/examples/compiled/` (see `waku.config.ts`).
 - Fetch counters are updated through the DOM, not React state. A React update per fetch would re-render the root while a component is suspended and change what the demo measures.
-- The "Stock React (simulated)" side cannot run stock React. It makes a new request on every render, which is what stock React ends up doing. After 1000 calls per id, or when you press Stop, `fetchThing` returns one cached, already-resolved promise, so the loop ends. Run again resets the counters and the cache.
+- The "Stock React (simulated)" side cannot run stock React. It makes a new request on every render, which is what stock React ends up doing. After 1000 calls per id, or when you press Stop, `fetchThing` returns one already-rejected promise (a `LoopLimitError`), and an error boundary shows a red box. It must be the same promise object every time: a fresh rejected promise would suspend once more on each retry. Run again resets the counters and remounts the boundary. React logs the caught error to the console. Vite's and Waku's dev overlay does not appear for it (checked in Chromium).
 
 ## Compare with stock React
 

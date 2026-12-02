@@ -18,7 +18,7 @@ export default function WithoutThePr() {
       <p>
         This page runs on the PR build, so it cannot show stock React for real. Instead it makes
         the request directly in render, which is what stock React ends up doing on every retry.
-        The count climbs fast. Press Stop, or wait for 1000 calls per id: then fetchThing returns one cached promise and the demo settles.
+        The count climbs fast. Press Stop, or wait for 1000 calls per id: then fetchThing rejects on purpose and the demo shows an error box.
       </p>
       <h2>What stock React does in each case</h2>
       <dl>

@@ -5,7 +5,7 @@ import { Harness, Loading } from './Harness';
 
 // Stock React throws the hooks away when a component suspends, so a useMemo'd promise is
 // recreated on every retry. That is the same as making the request directly in render.
-// After 1000 calls per id (or Stop) fetchThing returns one cached promise, so the demo settles.
+// After 1000 calls per id (or Stop) fetchThing returns one rejected promise, so the demo ends in an error box.
 const mk = () => createFakeApi({ delayMs: 20, limit: 1000 });
 const apis = { basic: mk(), parentChild: mk(), siblings: mk() };
 
