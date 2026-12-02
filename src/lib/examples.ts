@@ -7,4 +7,7 @@ export const examples = [
   { slug: 'state-callback', title: '6. useState + useCallback', blurb: 'A setter made in the suspended attempt still works after commit.' },
   { slug: 'compiler', title: '7. React Compiler', blurb: 'No useMemo. The compiler memoizes the fetch call.' },
   { slug: 'siblings', title: '8. Sibling list', blurb: 'Five items, each fetching, each with its own boundary.' },
+  { slug: 'hydration', title: '9. Hydration', blurb: 'Server-rendered, then hydrated. The server fetches once; one client request remains.' },
+  { slug: 'hidden-activity', title: '10. Hidden Activity', blurb: 'A hidden Activity with no Suspense inside fetches once and reuses it on Show.' },
+  { slug: 'keyed-move', title: '11. Keyed item that moves', blurb: 'An item moves to another index while it loads: still one request.' },
 ] as const;

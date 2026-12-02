@@ -1,9 +1,9 @@
 'use client';
-import { Component, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { Component, Suspense, use, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { LoopLimitError, type FakeApi } from './fake-api';
 
 const noop = () => () => {};
-// Fizz (SSR) cannot reuse hooks across suspended attempts, so examples only render in the browser.
+// Used for the stock-React simulations: on the server they would loop (up to the 1000-call limit).
 function ClientOnly({ children }: { children: ReactNode }) {
   const mounted = useSyncExternalStore(noop, () => true, () => false);
   return mounted ? children : <p className="muted">Loading demo in the browser…</p>;
@@ -32,7 +32,17 @@ class LimitBoundary extends Component<{ children: ReactNode }, { error: Error | 
   }
 }
 
-function Counter({ api }: { api: FakeApi }) {
+// Server-rendered text with the number of fetch calls the server made. The client keeps the
+// server's text as is (suppressHydrationWarning + empty innerHTML on the client).
+function ServerCount({ api }: { api: FakeApi }) {
+  if (typeof window !== 'undefined') return <span suppressHydrationWarning dangerouslySetInnerHTML={{ __html: '' }} />;
+  use(api.whenIdle());
+  const entries = Object.entries(api.getStatus().counts);
+  const text = entries.length ? entries.map(([id, n]) => `id ${id}: ${n}`).join(' · ') : 'none (not rendered on the server)';
+  return <span data-testid="server-counts" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: text }} />;
+}
+
+function Counter({ api, server }: { api: FakeApi; server: boolean }) {
   const counts = useRef<HTMLSpanElement>(null);
   const stop = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -47,7 +57,15 @@ function Counter({ api }: { api: FakeApi }) {
   }, [api]);
   return (
     <div className="counter" data-testid="counter">
-      <strong>fetch calls:</strong> <span data-testid="counts" ref={counts}>none yet</span>
+      <strong>fetch calls</strong> client: <span data-testid="counts" ref={counts}>none yet</span>
+      {server && (
+        <>
+          {' '}· server:{' '}
+          <Suspense fallback="…">
+            <ServerCount api={api} />
+          </Suspense>
+        </>
+      )}
       <span className="muted"> (fake delay {api.delayMs}ms)</span>
       {Number.isFinite(api.limit) && (
         <>
@@ -67,9 +85,12 @@ export function Harness({
   children: (run: number) => ReactNode;
 }) {
   const [run, setRun] = useState(0);
-  return (
-    <ClientOnly>
-      <Counter api={api} />
+  // demos with a call limit are stock simulations: browser only
+  const clientOnly = Number.isFinite(api.limit);
+  if (typeof window === 'undefined' && !clientOnly) api.reset(); // fresh server count per render
+  const body = (
+    <>
+      <Counter api={api} server={!clientOnly} />
       <div className="stage">
         <LimitBoundary key={run}>{children(run)}</LimitBoundary>
       </div>
@@ -81,8 +102,9 @@ export function Harness({
       >
         Run again
       </button>
-    </ClientOnly>
+    </>
   );
+  return clientOnly ? <ClientOnly>{body}</ClientOnly> : body;
 }
 
 export function Loading({ label = 'Loading…' }: { label?: string }) {

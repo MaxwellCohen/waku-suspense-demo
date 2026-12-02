@@ -28,7 +28,7 @@ const data = use(p);`}</code></pre>
       </p>
       <h2>What to look for</h2>
       <p>
-        Every example has a <strong>fetch calls</strong> counter. With the PR it ends at 1 per id.
+        Every example has a <strong>fetch calls</strong> counter. With the PR it ends at 1 per id, on the server and in the browser.
         The left column is a simulation of stock React: the count keeps climbing until you press Stop.
       </p>
       <h2>Examples</h2>

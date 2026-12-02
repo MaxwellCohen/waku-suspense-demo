@@ -9,7 +9,7 @@ const p = useMemo(() => fetchThing(id), [id]);
 const data = use(p);
 ```
 
-React throws a suspended component's hooks away, so every retry makes a new promise. With the PR, the hooks from the render that suspended are reused. The app has 8 examples, each with a live "fetch calls" counter (it should read 1 per id), plus a "Without the PR" page and a Limitations page. Each example shows a simulated stock React on the left and the real PR build on the right.
+React throws a suspended component's hooks away, so every retry makes a new promise. With the PR, the hooks from the render that suspended are reused. The app has 11 examples (including server rendering with hydration, a hidden `<Activity>`, and a keyed item that moves), each with a live "fetch calls" counter (it should read 1 per id), plus a "Without the PR" page and a Limitations page. Each example shows a simulated stock React on the left and the real PR build on the right.
 
 ## Run
 
@@ -21,12 +21,13 @@ pnpm dev                 # http://localhost:3000
 pnpm build && pnpm start # production build
 ```
 
-In `pnpm dev` the counters read 2 instead of 1 for `useMemo` examples. Waku turns on StrictMode, and StrictMode calls `useMemo` functions twice in development. Use `pnpm build && pnpm start` for exact counts. The compiler example reads 1 either way.
+In `pnpm dev` the client counters read 2 instead of 1 for `useMemo` examples (the server count stays 1). Waku turns on StrictMode, and StrictMode calls `useMemo` functions twice in development. Use `pnpm build && pnpm start` for exact counts. The compiler example reads 1 either way.
 
 ## Notes
 
-- `react`, `react-dom`, `react-server-dom-webpack` and `scheduler` come from `pkg.pr.new`, pinned to commit `91681fb` of the PR (`package.json` dependencies and `pnpm.overrides`). Waku's peer ranges (`~19.3.1`) do not match, so pnpm prints peer warnings. Ignore them.
-- Examples render only in the browser (`ClientOnly` in `src/lib/Harness.tsx`). Server rendering (Fizz) does not reuse hooks, so the server HTML shows a placeholder.
+- `react`, `react-dom`, `react-server-dom-webpack` and `scheduler` come from `pkg.pr.new`, pinned to commit `7efd0b8` of the PR (`package.json` dependencies and `pnpm.overrides`). Waku's peer ranges (`~19.3.1`) do not match, so pnpm prints peer warnings. Ignore them.
+- The examples are server-rendered (Waku SSR) and then hydrated. Each counter shows two numbers: `client` (calls in the browser) and `server` (calls made while server-rendering; the production build does this at build time, and the server count is written into the HTML). The PR makes the server fetch once. The browser cannot reuse the server's promise, so it makes one request of its own: that is the one remaining hydration limitation (see example 9). The module-level counters exist separately on the server and the client.
+- The simulated stock sides and the two Limitations demos that can loop render in the browser only (`ClientOnly` in `src/lib/Harness.tsx`); on the server they would loop up to the 1000-call limit.
 - React Compiler runs only on `src/examples/compiled/` (see `waku.config.ts`).
 - Fetch counters are updated through the DOM, not React state. A React update per fetch would re-render the root while a component is suspended and change what the demo measures.
 - The "Stock React (simulated)" side cannot run stock React. It makes a new request on every render, which is what stock React ends up doing. After 1000 calls per id, or when you press Stop, `fetchThing` returns one already-rejected promise (a `LoopLimitError`), and an error boundary shows a red box. It must be the same promise object every time: a fresh rejected promise would suspend once more on each retry. Run again resets the counters and remounts the boundary. React logs the caught error to the console. Vite's and Waku's dev overlay does not appear for it (checked in Chromium).

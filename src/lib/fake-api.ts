@@ -28,9 +28,21 @@ export function createFakeApi({ delayMs = 1500, limit = Infinity } = {}) {
   // Listeners only touch the DOM (see Harness Counter). A React update here would re-render the
   // root while a component is suspended and distort the very thing the demos measure.
   const notify = () => queueMicrotask(() => listeners.forEach((l) => l()));
+  let lastCall = 0;
+  let idle: Promise<void> | null = null;
+  // Server only: resolves once fetchThing has been quiet for longer than the delay, so the
+  // "server: N" count is final. Cached, so every retry gets the same promise.
+  function whenIdle(): Promise<void> {
+    lastCall = Math.max(lastCall, Date.now());
+    return (idle ??= new Promise((resolve) => {
+      const tick = () => (Date.now() - lastCall > delayMs * 5 + 300 ? resolve() : void setTimeout(tick, 50));
+      tick();
+    }));
+  }
   const make = (id: number, delay: number) => ({ id, text: `Thing #${id} loaded after ${delay}ms` });
 
   function fetchThing(id: number, delay = delayMs): Promise<Thing> {
+    lastCall = Date.now();
     const n = (status.counts[id] ?? 0) + 1;
     const capped = n >= limit;
     status = { ...status, counts: { ...status.counts, [id]: n }, capped: status.capped || capped };
@@ -54,6 +66,7 @@ export function createFakeApi({ delayMs = 1500, limit = Infinity } = {}) {
   function reset() {
     status = { counts: {}, stopped: false, capped: false, stoppedAt: {} };
     cache = new Map();
+    idle = null;
     notify();
   }
   function subscribe(l: () => void) {
@@ -61,7 +74,7 @@ export function createFakeApi({ delayMs = 1500, limit = Infinity } = {}) {
     return () => void listeners.delete(l);
   }
   const getStatus = () => status;
-  return { fetchThing, reset, stop, subscribe, getStatus, delayMs, limit };
+  return { fetchThing, reset, stop, subscribe, getStatus, whenIdle, delayMs, limit };
 }
 export type FakeApi = ReturnType<typeof createFakeApi>;
 

@@ -27,6 +27,11 @@ export function ExampleFrame({
         every time; each retry waits a few ms so the page stays responsive. Press Stop, or wait for 1000 calls: then fetchThing rejects on purpose and the demo shows an error box.
         {note ? ` ${note}` : ''}
       </p>
+      <p className="muted small">
+        Counters: <em>client</em> counts calls in the browser. <em>server</em> counts calls made while
+        server-rendering this page (in the production build that happens at build time). The
+        stock side is browser only.
+      </p>
       <h2>Source</h2>
       <pre><code>{source}</code></pre>
     </>
