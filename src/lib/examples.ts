@@ -10,4 +10,6 @@ export const examples = [
   { slug: 'hydration', title: '9. Hydration', blurb: 'Server-rendered, then hydrated. The server fetches once; one client request remains.' },
   { slug: 'hidden-activity', title: '10. Hidden Activity', blurb: 'A hidden Activity with no Suspense inside fetches once and reuses it on Show.' },
   { slug: 'keyed-move', title: '11. Keyed item that moves', blurb: 'An item moves to another index while it loads: still one request.' },
+  { slug: 'compiled-lanes', title: '12. Compiled update, urgent during Transition', blurb: 'A Transition is pending, an urgent update commits: the compiled cache is reused.' },
+  { slug: 'setstate-render', title: '13. setState during render', blurb: 'The "reset state when a prop changes" pattern now settles.' },
 ] as const;

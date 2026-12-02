@@ -1,9 +1,9 @@
 'use client';
 import { Suspense, use, useState } from 'react';
-import { createFakeApi, useThing, type Mode } from '../../lib/fake-api';
-import { Harness, Loading } from '../../lib/Harness';
+import { createFakeApi, useThing, type Mode } from '../lib/fake-api';
+import { Harness, Loading } from '../lib/Harness';
 
-const apis = { stock: createFakeApi({ delayMs: 20, limit: 1000 }), pr: createFakeApi({ delayMs: 500, limit: 1000 }) };
+const apis = { stock: createFakeApi({ delayMs: 20, limit: 1000 }), pr: createFakeApi({ delayMs: 500 }) };
 
 function Profile({ id, mode }: { id: number; mode: Mode }) {
   // "reset state when a prop changes", and the reset changes the memo's deps

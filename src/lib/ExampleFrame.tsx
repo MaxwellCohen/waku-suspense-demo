@@ -7,12 +7,14 @@ export function ExampleFrame({
   slug,
   source,
   stock,
+  left,
   note,
   children,
 }: {
   slug: (typeof examples)[number]['slug'];
   source: string;
-  stock: 'basic' | 'parent-child' | 'siblings';
+  stock?: 'basic' | 'parent-child' | 'siblings';
+  left?: ReactNode;
   note?: string;
   children: ReactNode;
 }) {
@@ -21,7 +23,7 @@ export function ExampleFrame({
     <>
       <h1>{ex.title}</h1>
       <p>{ex.blurb}</p>
-      <Compare left={<StockSim variant={stock} />} right={children} />
+      <Compare left={left ?? <StockSim variant={stock ?? 'basic'} />} right={children} />
       <p className="muted small">
         Left: simulated. Stock React throws the hooks away on each retry, so the request is remade
         every time; each retry waits a few ms so the page stays responsive. Press Stop, or wait for 1000 calls: then fetchThing rejects on purpose and the demo shows an error box.

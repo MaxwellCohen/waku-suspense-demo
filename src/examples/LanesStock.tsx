@@ -1,7 +1,7 @@
 'use client';
 import { Suspense, use, useState, useTransition } from 'react';
-import { createFakeApi } from '../../lib/fake-api';
-import { Harness, Loading } from '../../lib/Harness';
+import { createFakeApi } from '../lib/fake-api';
+import { Harness, Loading } from '../lib/Harness';
 
 const api = createFakeApi({ delayMs: 20, limit: 1000 });
 

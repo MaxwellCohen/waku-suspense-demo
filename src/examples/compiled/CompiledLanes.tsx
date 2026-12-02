@@ -3,7 +3,7 @@ import { Suspense, use, useState, useTransition } from 'react';
 import { createFakeApi } from '../../lib/fake-api';
 import { Harness, Loading } from '../../lib/Harness';
 
-const api = createFakeApi({ delayMs: 1000, limit: 1000 });
+const api = createFakeApi({ delayMs: 1000 });
 const { fetchThing } = api;
 
 function Profile({ id, tick }: { id: number; tick: number }) {

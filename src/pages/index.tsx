@@ -40,7 +40,7 @@ const data = use(p);`}</code></pre>
           </li>
         ))}
         <li><Link to="/without-the-pr"><strong>Without the PR</strong></Link><span>What stock React does in each case.</span></li>
-        <li><Link to="/limitations"><strong>Limitations</strong></Link><span>Side by side: stock React and the PR.</span></li>
+        <li><Link to="/limitations"><strong>Limitations</strong></Link><span>What is left: hydration makes one client request.</span></li>
       </ul>
     </>
   );
