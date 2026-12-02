@@ -1,0 +1,33 @@
+'use client';
+import { Suspense, use, useState, useTransition } from 'react';
+import { createFakeApi } from '../../lib/fake-api';
+import { Harness, Loading } from '../../lib/Harness';
+
+const api = createFakeApi({ delayMs: 20, limit: 1000 });
+
+function Profile({ id, tick }: { id: number; tick: number }) {
+  const data = use(api.fetchThing(id)); // stock: the request is remade on every retry
+  return <p>✅ {data.text} (tick {tick})</p>;
+}
+
+function Demo() {
+  const [id, setId] = useState(1);
+  const [tick, setTick] = useState(0);
+  const [pending, start] = useTransition();
+  return (
+    <>
+      <div className="row">
+        <button onClick={() => start(() => setId(2))} disabled={id === 2}>Transition to #2</button>
+        <button onClick={() => setTick((t) => t + 1)}>Urgent update ({tick})</button>
+        <span className="muted">{pending ? 'pending…' : ''}</span>
+      </div>
+        <Suspense fallback={<Loading />}>
+          <Profile id={id} tick={tick} />
+        </Suspense>
+    </>
+  );
+}
+
+export default function LanesStock() {
+  return <Harness api={api}>{(run) => <Demo key={run} />}</Harness>;
+}

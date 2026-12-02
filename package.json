@@ -1,0 +1,40 @@
+{
+  "name": "waku-suspense-demo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "waku dev",
+    "build": "waku build",
+    "start": "waku start"
+  },
+  "dependencies": {
+    "react": "https://pkg.pr.new/MaxwellCohen/react/react@91681fb",
+    "react-dom": "https://pkg.pr.new/MaxwellCohen/react/react-dom@91681fb",
+    "react-server-dom-webpack": "https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@91681fb",
+    "waku": "1.0.0-rc.5"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.5",
+    "@rolldown/plugin-babel": "^0.3.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.0.1",
+    "babel-plugin-react-compiler": "latest",
+    "typescript": "^5"
+  },
+  "pnpm": {
+    "overrides": {
+      "react": "https://pkg.pr.new/MaxwellCohen/react/react@91681fb",
+      "react-dom": "https://pkg.pr.new/MaxwellCohen/react/react-dom@91681fb",
+      "react-server-dom-webpack": "https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@91681fb",
+      "scheduler": "https://pkg.pr.new/MaxwellCohen/react/scheduler@91681fb"
+    },
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

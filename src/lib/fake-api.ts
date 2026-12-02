@@ -1,0 +1,62 @@
+import { useMemo } from 'react';
+
+export type Thing = { id: number; text: string };
+
+export type Status = {
+  counts: Record<number, number>;
+  stopped: boolean; // Stop was pressed
+  capped: boolean; // some id reached `limit` calls
+};
+
+// A fake async API that counts how often fetchThing() is called.
+// The counter, the Stop flag and the cache live in this closure (module level), not in React,
+// because React throws hooks and state away when a component suspends.
+// Once an id has been called `limit` times, or after stop(), fetchThing returns ONE cached,
+// already-resolved promise for that id, so use() stops suspending and a looping demo settles.
+export function createFakeApi({ delayMs = 1500, limit = Infinity } = {}) {
+  let status: Status = { counts: {}, stopped: false, capped: false };
+  let cache = new Map<number, Promise<Thing>>();
+  const listeners = new Set<() => void>();
+  // Listeners only touch the DOM (see Harness Counter). A React update here would re-render the
+  // root while a component is suspended and distort the very thing the demos measure.
+  const notify = () => queueMicrotask(() => listeners.forEach((l) => l()));
+  const make = (id: number, delay: number) => ({ id, text: `Thing #${id} loaded after ${delay}ms` });
+
+  function fetchThing(id: number, delay = delayMs): Promise<Thing> {
+    const n = (status.counts[id] ?? 0) + 1;
+    const capped = n >= limit;
+    status = { ...status, counts: { ...status.counts, [id]: n }, capped: status.capped || capped };
+    notify();
+    if (status.stopped || capped) {
+      let p = cache.get(id);
+      if (!p) cache.set(id, (p = Promise.resolve(make(id, delay))));
+      return p;
+    }
+    return new Promise((resolve) => setTimeout(() => resolve(make(id, delay)), delay));
+  }
+  function stop() {
+    status = { ...status, stopped: true };
+    notify();
+  }
+  function reset() {
+    status = { counts: {}, stopped: false, capped: false };
+    cache = new Map();
+    notify();
+  }
+  function subscribe(l: () => void) {
+    listeners.add(l);
+    return () => void listeners.delete(l);
+  }
+  const getStatus = () => status;
+  return { fetchThing, reset, stop, subscribe, getStatus, delayMs, limit };
+}
+export type FakeApi = ReturnType<typeof createFakeApi>;
+
+// 'pr': the pattern from the docs (useMemo). 'stock': simulates stock React, where the
+// memo is thrown away on every retry, by making a new request on every render.
+export type Mode = 'stock' | 'pr';
+export function useThing(api: FakeApi, id: number, mode: Mode, extraDeps: unknown[] = [], delay?: number) {
+  if (mode === 'stock') return api.fetchThing(id, delay);
+  // eslint-disable-next-line react-hooks/rules-of-hooks -- mode never changes for a mounted component
+  return useMemo(() => api.fetchThing(id, delay), [id, delay, ...extraDeps]);
+}

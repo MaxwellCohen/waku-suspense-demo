@@ -1,0 +1,49 @@
+# Suspended memo reuse demo (Waku)
+
+Demo for [MaxwellCohen/react PR #33](https://github.com/MaxwellCohen/react/pull/33), flag `enableSuspendedMemoReuse` (on in the experimental channel).
+
+This pattern never settles on stock React:
+
+```js
+const p = useMemo(() => fetchThing(id), [id]);
+const data = use(p);
+```
+
+React throws a suspended component's hooks away, so every retry makes a new promise. With the PR, the hooks from the render that suspended are reused. The app has 8 examples, each with a live "fetch calls" counter (it should read 1 per id), plus a "Without the PR" page and a Limitations page. Each example shows a simulated stock React on the left and the real PR build on the right.
+
+## Run
+
+Needs Node 22+ and pnpm.
+
+```sh
+pnpm install
+pnpm dev                 # http://localhost:3000
+pnpm build && pnpm start # production build
+```
+
+In `pnpm dev` the counters read 2 instead of 1 for `useMemo` examples. Waku turns on StrictMode, and StrictMode calls `useMemo` functions twice in development. Use `pnpm build && pnpm start` for exact counts. The compiler example reads 1 either way.
+
+## Notes
+
+- `react`, `react-dom`, `react-server-dom-webpack` and `scheduler` come from `pkg.pr.new`, pinned to commit `91681fb` of the PR (`package.json` dependencies and `pnpm.overrides`). Waku's peer ranges (`~19.3.1`) do not match, so pnpm prints peer warnings. Ignore them.
+- Examples render only in the browser (`ClientOnly` in `src/lib/Harness.tsx`). Server rendering (Fizz) does not reuse hooks, so the server HTML shows a placeholder.
+- React Compiler runs only on `src/examples/compiled/` (see `waku.config.ts`).
+- Fetch counters are updated through the DOM, not React state. A React update per fetch would re-render the root while a component is suspended and change what the demo measures.
+- The "Stock React (simulated)" side cannot run stock React. It makes a new request on every render, which is what stock React ends up doing. After 1000 calls per id, or when you press Stop, `fetchThing` returns one cached, already-resolved promise, so the loop ends. Run again resets the counters and the cache.
+
+## Compare with stock React
+
+Replace the PR builds with a stock experimental build (the PR is based on one):
+
+```sh
+pnpm remove react react-dom react-server-dom-webpack
+# edit package.json: delete the "pnpm.overrides" block, then
+pnpm add react@experimental react-dom@experimental react-server-dom-webpack@experimental
+pnpm dev
+```
+
+Now the right column behaves like the left one: the counters climb and nothing renders until you press Stop. With stock React the examples never settle on their own. Restore the PR builds with `git checkout package.json pnpm-lock.yaml && pnpm install`.
+
+## Deploy to Vercel
+
+`vercel deploy` works with the default build command (`waku build`). Waku picks its Vercel adapter when the `VERCEL` environment variable is set and writes `.vercel/output`. Checked locally with `VERCEL=1 pnpm build`; not deployed.
