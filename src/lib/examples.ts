@@ -12,4 +12,5 @@ export const examples = [
   { slug: 'keyed-move', title: '11. Keyed item that moves', blurb: 'An item moves to another index while it loads: still one request.' },
   { slug: 'compiled-lanes', title: '12. Compiled update, urgent during Transition', blurb: 'A Transition is pending, an urgent update commits: the compiled cache is reused.' },
   { slug: 'setstate-render', title: '13. setState during render', blurb: 'The "reset state when a prop changes" pattern now settles.' },
+  { slug: 'chained', title: '14. Chained requests', blurb: 'The second request depends on the first. Each is made once.' },
 ] as const;

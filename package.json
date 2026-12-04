@@ -9,9 +9,9 @@
     "start": "waku start"
   },
   "dependencies": {
-    "react": "https://pkg.pr.new/MaxwellCohen/react/react@349470e",
-    "react-dom": "https://pkg.pr.new/MaxwellCohen/react/react-dom@349470e",
-    "react-server-dom-webpack": "https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@349470e",
+    "react": "https://pkg.pr.new/MaxwellCohen/react/react@0c99c31",
+    "react-dom": "https://pkg.pr.new/MaxwellCohen/react/react-dom@0c99c31",
+    "react-server-dom-webpack": "https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@0c99c31",
     "waku": "1.0.0-rc.5"
   },
   "devDependencies": {
@@ -25,10 +25,10 @@
   },
   "pnpm": {
     "overrides": {
-      "react": "https://pkg.pr.new/MaxwellCohen/react/react@349470e",
-      "react-dom": "https://pkg.pr.new/MaxwellCohen/react/react-dom@349470e",
-      "react-server-dom-webpack": "https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@349470e",
-      "scheduler": "https://pkg.pr.new/MaxwellCohen/react/scheduler@349470e"
+      "react": "https://pkg.pr.new/MaxwellCohen/react/react@0c99c31",
+      "react-dom": "https://pkg.pr.new/MaxwellCohen/react/react-dom@0c99c31",
+      "react-server-dom-webpack": "https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@0c99c31",
+      "scheduler": "https://pkg.pr.new/MaxwellCohen/react/scheduler@0c99c31"
     },
     "onlyBuiltDependencies": [
       "esbuild"

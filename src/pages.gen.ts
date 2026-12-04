@@ -6,6 +6,8 @@ import type { PathsForPages, GetConfigResponse, SearchCodecsForPages } from 'wak
 // prettier-ignore
 import type { getConfig as File_ExamplesBasic_getConfig } from './pages/examples/basic';
 // prettier-ignore
+import type { getConfig as File_ExamplesChained_getConfig } from './pages/examples/chained';
+// prettier-ignore
 import type { getConfig as File_ExamplesCompiledLanes_getConfig } from './pages/examples/compiled-lanes';
 // prettier-ignore
 import type { getConfig as File_ExamplesCompiler_getConfig } from './pages/examples/compiler';
@@ -41,6 +43,7 @@ import type { getConfig as File_Layout_getConfig } from './pages/_layout';
 // prettier-ignore
 type Page =
 | ({ path: '/examples/basic' } & GetConfigResponse<typeof File_ExamplesBasic_getConfig>)
+| ({ path: '/examples/chained' } & GetConfigResponse<typeof File_ExamplesChained_getConfig>)
 | ({ path: '/examples/compiled-lanes' } & GetConfigResponse<typeof File_ExamplesCompiledLanes_getConfig>)
 | ({ path: '/examples/compiler' } & GetConfigResponse<typeof File_ExamplesCompiler_getConfig>)
 | ({ path: '/examples/hidden-activity' } & GetConfigResponse<typeof File_ExamplesHiddenActivity_getConfig>)
