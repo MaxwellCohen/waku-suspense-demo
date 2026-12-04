@@ -12,7 +12,7 @@ export default function Home() {
         (flag <code>enableSuspendedMemoReuse</code>, on in the experimental channel).
       </p>
 
-      <h2>The code everyone writes</h2>
+      <h2>Code that looks like it should work</h2>
       <pre><code>{`function Profile({ id }) {
   const promise = useMemo(() => fetchThing(id), [id]);
   const data = use(promise);
