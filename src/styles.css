@@ -46,3 +46,8 @@ dt { font-weight: 600; margin-top: 10px; } dd { margin: 0; color: var(--muted); 
   nav hr { display: none; }
   .compare { grid-template-columns: 1fr; }
 }
+.lede { font-size: 1.05rem; }
+.steps { padding-left: 1.4em; } .steps li { margin-bottom: 8px; }
+.grid { width: 100%; border-collapse: collapse; font-size: 14px; }
+.grid th, .grid td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.grid th { color: var(--muted); font-weight: 600; }

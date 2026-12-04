@@ -5,32 +5,90 @@ export default function Home() {
   return (
     <>
       <h1>Suspended memo reuse</h1>
-      <p>
-        A demo of <a href="https://github.com/MaxwellCohen/react/pull/33">React fork PR #33</a>{' '}
+      <p className="lede">
+        Creating a promise in <code>useMemo</code> and reading it with <code>use</code> looks like
+        it should work. In React today it never settles. This demo shows why, and what{' '}
+        <a href="https://github.com/MaxwellCohen/react/pull/33">React fork PR #33</a> changes
         (flag <code>enableSuspendedMemoReuse</code>, on in the experimental channel).
       </p>
-      <h2>The problem</h2>
-      <pre><code>{`const p = useMemo(() => fetchThing(id), [id]);
-const data = use(p);`}</code></pre>
+
+      <h2>The code everyone writes</h2>
+      <pre><code>{`function Profile({ id }) {
+  const promise = useMemo(() => fetchThing(id), [id]);
+  const data = use(promise);
+  return <p>{data.name}</p>;
+}`}</code></pre>
       <p>
-        When a component suspends, React throws away its hooks. On the next try{' '}
-        <code>useMemo</code> runs again and makes a new promise, which suspends again. On mount
-        this loops forever.
+        <code>useMemo</code> should make one request per <code>id</code>. That holds once the
+        component is on screen. It breaks while the component is still loading.
       </p>
+
+      <h2>What React does today</h2>
+      <ol className="steps">
+        <li>
+          <strong>Render 1.</strong> <code>useMemo</code> calls <code>fetchThing(1)</code> and gets
+          promise A. <code>use(A)</code> is still pending, so the component suspends.
+        </li>
+        <li>
+          <strong>React throws the render away.</strong> Hooks live on the component&apos;s fiber.
+          This fiber never committed, so React discards it, and the memoized promise A goes with
+          it.
+        </li>
+        <li>
+          <strong>A resolves, React tries again.</strong> The retry starts from nothing.{' '}
+          <code>useMemo</code> has no saved value, so it calls <code>fetchThing(1)</code> again and
+          gets promise B, a new request that is still pending.
+        </li>
+        <li>
+          <strong>It suspends again, and the loop repeats.</strong> Every retry makes a new request,
+          so the component never finishes loading.
+        </li>
+      </ol>
+      <p>
+        React warns about this in development: <em>&ldquo;A component was suspended by an uncached
+        promise. Creating promises inside a Client Component or hook is not yet supported, except
+        via a Suspense-compatible library or framework.&rdquo;</em> Today the fix is to move the
+        promise out of the component, into a data library&apos;s cache or the framework.
+      </p>
+
+      <h2>The same bug in other shapes</h2>
+      <table className="grid">
+        <thead>
+          <tr><th>Pattern</th><th>What you see today</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A parent creates the promise, a child reads it</td><td>The retry renders the parent again, which makes a new promise each time</td></tr>
+          <tr><td>The change happens in a Transition</td><td>The old screen stays up, so nothing looks broken, but the new screen never commits</td></tr>
+          <tr><td>React Compiler instead of <code>useMemo</code></td><td>The compiler&apos;s memo cache is thrown away too, so the loop is the same</td></tr>
+          <tr><td><code>useId</code>, <code>useState</code>, <code>useCallback</code> during loading</td><td>Each attempt gets new ones, so values from the attempt that suspended are lost</td></tr>
+        </tbody>
+      </table>
+
       <h2>The change</h2>
       <p>
-        React now keeps the hooks of the render that suspended and reuses them on the retry:{' '}
-        <code>useMemo</code> / <code>useCallback</code> values (when deps are equal),{' '}
-        <code>useId</code>, <code>useState</code> / <code>useReducer</code> queues,{' '}
-        <code>useRef</code>, and the React Compiler memo cache. It also works when a parent makes
-        the promise and a child reads it, in Transitions with no boundary, and on updates into a
-        fallback.
+        When a component suspends, React keeps the hooks of that render. The retry starts from them
+        instead of from nothing:
       </p>
-      <h2>What to look for</h2>
+      <ul>
+        <li><code>useMemo</code> and <code>useCallback</code> keep their values when the deps are equal, so promise A is reused and the retry reads its result.</li>
+        <li>The React Compiler memo cache is kept the same way.</li>
+        <li>On a mount, <code>useId</code>, <code>useState</code>, <code>useReducer</code> and <code>useRef</code> carry over, so setters made during loading still work after the component appears.</li>
+      </ul>
       <p>
-        Every example has a <strong>fetch calls</strong> counter. With the PR it ends at 1 per id, on the server and in the browser.
-        The left column is a simulation of stock React: the count keeps climbing until you press Stop.
+        A saved value is only used where its deps match, so a retry never shows a value it would not
+        have computed itself. The saved hooks are dropped once the render commits or is given up.
       </p>
+
+      <h2>How to read each demo</h2>
+      <p>
+        Each example puts the two side by side, and each side has a <strong>fetch calls</strong>{' '}
+        counter.
+      </p>
+      <ul>
+        <li><strong>Left, stock React (simulated):</strong> the count keeps climbing until you press Stop.</li>
+        <li><strong>Right, the PR build:</strong> the count stops at 1 per id, both on the server and in the browser.</li>
+      </ul>
+
       <h2>Examples</h2>
       <ul className="cards">
         {examples.map((e) => (
@@ -40,7 +98,7 @@ const data = use(p);`}</code></pre>
           </li>
         ))}
         <li><Link to="/without-the-pr"><strong>Without the PR</strong></Link><span>What stock React does in each case.</span></li>
-        <li><Link to="/limitations"><strong>Limitations</strong></Link><span>What is left: hydration makes one client request.</span></li>
+        <li><Link to="/limitations"><strong>Limitations</strong></Link><span>Hydration still makes one client request, the same as stock React with a cached fetch.</span></li>
       </ul>
     </>
   );
