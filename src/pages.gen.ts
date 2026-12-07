@@ -18,6 +18,8 @@ import type { getConfig as File_ExamplesHydration_getConfig } from './pages/exam
 // prettier-ignore
 import type { getConfig as File_ExamplesKeyedMove_getConfig } from './pages/examples/keyed-move';
 // prettier-ignore
+import type { getConfig as File_ExamplesNestedActivity_getConfig } from './pages/examples/nested-activity';
+// prettier-ignore
 import type { getConfig as File_ExamplesParentChild_getConfig } from './pages/examples/parent-child';
 // prettier-ignore
 import type { getConfig as File_ExamplesSetstateRender_getConfig } from './pages/examples/setstate-render';
@@ -49,6 +51,7 @@ type Page =
 | ({ path: '/examples/hidden-activity' } & GetConfigResponse<typeof File_ExamplesHiddenActivity_getConfig>)
 | ({ path: '/examples/hydration' } & GetConfigResponse<typeof File_ExamplesHydration_getConfig>)
 | ({ path: '/examples/keyed-move' } & GetConfigResponse<typeof File_ExamplesKeyedMove_getConfig>)
+| ({ path: '/examples/nested-activity' } & GetConfigResponse<typeof File_ExamplesNestedActivity_getConfig>)
 | ({ path: '/examples/parent-child' } & GetConfigResponse<typeof File_ExamplesParentChild_getConfig>)
 | ({ path: '/examples/setstate-render' } & GetConfigResponse<typeof File_ExamplesSetstateRender_getConfig>)
 | ({ path: '/examples/siblings' } & GetConfigResponse<typeof File_ExamplesSiblings_getConfig>)
