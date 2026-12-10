@@ -76,7 +76,10 @@ export default function Home() {
       </ul>
       <p>
         A saved value is only used where its deps match, so a retry never shows a value it would not
-        have computed itself. The saved hooks are dropped once the render commits or is given up.
+        have computed itself. The saved render is kept in the client cache of the render&apos;s
+        lanes (from{' '}
+        <a href="https://github.com/facebook/react/pull/38698">facebook/react#38698</a>, which the
+        PR builds on) and is dropped with it.
       </p>
 
       <h2>How to read each demo</h2>
