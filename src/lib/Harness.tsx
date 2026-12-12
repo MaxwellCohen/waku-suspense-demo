@@ -1,6 +1,13 @@
 'use client';
 import { Component, Suspense, use, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { LoopLimitError, type FakeApi } from './fake-api';
+import { LoopLimitError, type FakeApi, type Status } from './fake-api';
+
+// "id 1: 2" for numeric ids, '"ab": 1 (1 cancelled)' for string keys such as search queries.
+function formatCounts({ counts, aborted }: Status) {
+  return Object.entries(counts)
+    .map(([id, n]) => `${/^\d+$/.test(id) ? `id ${id}` : `"${id}"`}: ${n}${aborted[id] ? ` (${aborted[id]} cancelled)` : ''}`)
+    .join(' · ');
+}
 
 const noop = () => () => {};
 // Used for the stock-React simulations: on the server they would loop (up to the 1000-call limit).
@@ -37,8 +44,7 @@ class LimitBoundary extends Component<{ children: ReactNode }, { error: Error | 
 function ServerCount({ api }: { api: FakeApi }) {
   if (typeof window !== 'undefined') return <span suppressHydrationWarning dangerouslySetInnerHTML={{ __html: '' }} />;
   use(api.whenIdle());
-  const entries = Object.entries(api.getStatus().counts);
-  const text = entries.length ? entries.map(([id, n]) => `id ${id}: ${n}`).join(' · ') : 'none (not rendered on the server)';
+  const text = formatCounts(api.getStatus()) || 'none (not rendered on the server)';
   return <span data-testid="server-counts" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: text }} />;
 }
 
@@ -47,9 +53,9 @@ function Counter({ api, server }: { api: FakeApi; server: boolean }) {
   const stop = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const paint = () => {
-      const { counts: c, stopped, capped } = api.getStatus();
-      const entries = Object.entries(c);
-      counts.current!.textContent = entries.length ? entries.map(([id, n]) => `id ${id}: ${n}`).join(' · ') : 'none yet';
+      const status = api.getStatus();
+      const { stopped, capped } = status;
+      counts.current!.textContent = formatCounts(status) || 'none yet';
       if (stop.current) stop.current.disabled = stopped || capped;
     };
     paint();

@@ -16,4 +16,5 @@ export const examples = [
   { slug: 'nested-activity', title: '15. Activity inside a hidden Activity', blurb: 'A visible Activity inside a hidden one fetches once and reuses it on Show.' },
   { slug: 'store-input', title: '16. Store input', blurb: 'The id comes from use(store). A store change while loading makes one new request; an unrelated store keeps the old one.' },
   { slug: 'cache-dedupe', title: '17. cache() dedupe', blurb: 'Two components read cache(fetchThing)(1) without useMemo: one request.' },
+  { slug: 'typeahead', title: '18. Type-ahead search', blurb: 'Each keystroke cancels the request in flight; only the latest query shows.' },
 ] as const;

@@ -9,7 +9,7 @@ const p = useMemo(() => fetchThing(id), [id]);
 const data = use(p);
 ```
 
-React throws a suspended component's hooks away, so every retry makes a new promise. With the PR, the hooks from the render that suspended are reused. The app has 17 examples (including server rendering with hydration, a hidden `<Activity>`, an `<Activity>` inside a hidden one, a keyed item that moves, a compiled update with an urgent update during a Transition, `setState` during render, chained requests, an id read from an experimental store with `use(store)`, and client `cache()` dedupe), each with a live "fetch calls" counter (it should read 1 per id), plus a "Without the PR" page and a Limitations page (one item left: hydration makes one client request). Each example shows a simulated stock React on the left and the real PR build on the right.
+React throws a suspended component's hooks away, so every retry makes a new promise. With the PR, the hooks from the render that suspended are reused. The app has 18 examples (including server rendering with hydration, a hidden `<Activity>`, an `<Activity>` inside a hidden one, a keyed item that moves, a compiled update with an urgent update during a Transition, `setState` during render, chained requests, an id read from an experimental store with `use(store)`, client `cache()` dedupe, and a type-ahead search that cancels the request in flight), each with a live "fetch calls" counter (it should read 1 per id), plus a "Without the PR" page and a Limitations page (one item left: hydration makes one client request). Each example shows a simulated stock React on the left and the real PR build on the right.
 
 ## Run
 

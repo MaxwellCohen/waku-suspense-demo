@@ -34,6 +34,8 @@ import type { getConfig as File_ExamplesStoreInput_getConfig } from './pages/exa
 // prettier-ignore
 import type { getConfig as File_ExamplesTransition_getConfig } from './pages/examples/transition';
 // prettier-ignore
+import type { getConfig as File_ExamplesTypeahead_getConfig } from './pages/examples/typeahead';
+// prettier-ignore
 import type { getConfig as File_ExamplesUpdateFallback_getConfig } from './pages/examples/update-fallback';
 // prettier-ignore
 import type { getConfig as File_ExamplesUseId_getConfig } from './pages/examples/use-id';
@@ -63,6 +65,7 @@ type Page =
 | ({ path: '/examples/state-callback' } & GetConfigResponse<typeof File_ExamplesStateCallback_getConfig>)
 | ({ path: '/examples/store-input' } & GetConfigResponse<typeof File_ExamplesStoreInput_getConfig>)
 | ({ path: '/examples/transition' } & GetConfigResponse<typeof File_ExamplesTransition_getConfig>)
+| ({ path: '/examples/typeahead' } & GetConfigResponse<typeof File_ExamplesTypeahead_getConfig>)
 | ({ path: '/examples/update-fallback' } & GetConfigResponse<typeof File_ExamplesUpdateFallback_getConfig>)
 | ({ path: '/examples/use-id' } & GetConfigResponse<typeof File_ExamplesUseId_getConfig>)
 | ({ path: '/' } & GetConfigResponse<typeof File_Index_getConfig>)

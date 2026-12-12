@@ -6,13 +6,14 @@ export class LoopLimitError extends Error {
   }
 }
 
-export type Thing = { id: number; text: string };
+export type Thing = { id: number | string; text: string };
 
 export type Status = {
-  counts: Record<number, number>;
+  counts: Record<string, number>;
+  aborted: Record<string, number>; // calls cancelled through their AbortSignal
   stopped: boolean; // Stop was pressed
   capped: boolean; // some id reached `limit` calls
-  stoppedAt: Record<number, number>; // counts at the moment Stop was pressed
+  stoppedAt: Record<string, number>; // counts at the moment Stop was pressed
 };
 
 // A fake async API that counts how often fetchThing() is called.
@@ -22,8 +23,8 @@ export type Status = {
 // already-rejected promise (a LoopLimitError) for that id. It must be the same object every time:
 // a fresh rejected promise would suspend once more on each retry and loop in microtasks.
 export function createFakeApi({ delayMs = 1500, limit = Infinity } = {}) {
-  let status: Status = { counts: {}, stopped: false, capped: false, stoppedAt: {} };
-  let cache = new Map<number, Promise<Thing>>();
+  let status: Status = { counts: {}, aborted: {}, stopped: false, capped: false, stoppedAt: {} };
+  let cache = new Map<number | string, Promise<Thing>>();
   const listeners = new Set<() => void>();
   // Listeners only touch the DOM (see Harness Counter). A React update here would re-render the
   // root while a component is suspended and distort the very thing the demos measure.
@@ -39,9 +40,9 @@ export function createFakeApi({ delayMs = 1500, limit = Infinity } = {}) {
       tick();
     }));
   }
-  const make = (id: number, delay: number) => ({ id, text: `Thing #${id} loaded after ${delay}ms` });
+  const make = (id: number | string, delay: number) => ({ id, text: `Thing #${id} loaded after ${delay}ms` });
 
-  function fetchThing(id: number, delay = delayMs): Promise<Thing> {
+  function fetchThing(id: number | string, delay = delayMs, signal?: AbortSignal): Promise<Thing> {
     lastCall = Date.now();
     const n = (status.counts[id] ?? 0) + 1;
     const capped = n >= limit;
@@ -57,14 +58,30 @@ export function createFakeApi({ delayMs = 1500, limit = Infinity } = {}) {
       }
       return p;
     }
-    return new Promise((resolve) => setTimeout(() => resolve(make(id, delay)), delay));
+    if (!signal) return new Promise((resolve) => setTimeout(() => resolve(make(id, delay)), delay));
+    // Like fetch(): aborting rejects with an AbortError and the response never arrives.
+    const p = new Promise<Thing>((resolve, reject) => {
+      const onAbort = () => {
+        clearTimeout(timer);
+        status = { ...status, aborted: { ...status.aborted, [id]: (status.aborted[id] ?? 0) + 1 } };
+        notify();
+        reject(new DOMException(`request for ${id} aborted`, 'AbortError'));
+      };
+      const timer = setTimeout(() => {
+        signal.removeEventListener('abort', onAbort); // aborting a finished request does nothing
+        resolve(make(id, delay));
+      }, delay);
+      signal.addEventListener('abort', onAbort, { once: true });
+    });
+    p.catch(() => {}); // a cancelled request nobody reads is not an unhandled rejection
+    return p;
   }
   function stop() {
     status = { ...status, stopped: true, stoppedAt: status.counts };
     notify();
   }
   function reset() {
-    status = { counts: {}, stopped: false, capped: false, stoppedAt: {} };
+    status = { counts: {}, aborted: {}, stopped: false, capped: false, stoppedAt: {} };
     cache = new Map();
     idle = null;
     notify();

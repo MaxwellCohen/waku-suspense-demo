@@ -11,7 +11,7 @@ const { fetchThing } = api;
 // saves again. Each id is fetched once.
 function Profile() {
   const first = use(fetchThing(1));
-  const second = use(fetchThing(first.id + 10));
+  const second = use(fetchThing(Number(first.id) + 10));
   return (
     <p data-testid="result">
       ✅ {first.text}, then {second.text}
