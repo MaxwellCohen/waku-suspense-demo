@@ -76,7 +76,8 @@ export default function Home() {
       </ul>
       <p>
         A saved value is only used where its deps match, so a retry never shows a value it would not
-        have computed itself. The saved hooks are dropped once the render commits or is given up.
+        have computed itself. The saved render is kept in lane storage and released when its lanes,
+        the Suspense boundary holding it, or a hidden Activity releases it.
       </p>
 
       <h2>When the id comes from a store</h2>
@@ -112,7 +113,7 @@ export default function Home() {
         </li>
       </ol>
       <p>
-        Example 15 shows this. Example 16 shows <code>cache()</code> on the client: two components
+        Example 16 shows this. Example 17 shows <code>cache()</code> on the client: two components
         call the same cached fetch in one render and share one request, without{' '}
         <code>useMemo</code>.
       </p>

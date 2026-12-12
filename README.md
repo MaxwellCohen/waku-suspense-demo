@@ -9,7 +9,7 @@ const p = useMemo(() => fetchThing(id), [id]);
 const data = use(p);
 ```
 
-React throws a suspended component's hooks away, so every retry makes a new promise. With the PR, the hooks from the render that suspended are reused. The app has 16 examples (including server rendering with hydration, a hidden `<Activity>`, a keyed item that moves, a compiled update with an urgent update during a Transition, `setState` during render, chained requests, an id read from an experimental store with `use(store)`, and client `cache()` dedupe), each with a live "fetch calls" counter (it should read 1 per id), plus a "Without the PR" page and a Limitations page (one item left: hydration makes one client request). Each example shows a simulated stock React on the left and the real PR build on the right.
+React throws a suspended component's hooks away, so every retry makes a new promise. With the PR, the hooks from the render that suspended are reused. The app has 17 examples (including server rendering with hydration, a hidden `<Activity>`, an `<Activity>` inside a hidden one, a keyed item that moves, a compiled update with an urgent update during a Transition, `setState` during render, chained requests, an id read from an experimental store with `use(store)`, and client `cache()` dedupe), each with a live "fetch calls" counter (it should read 1 per id), plus a "Without the PR" page and a Limitations page (one item left: hydration makes one client request). Each example shows a simulated stock React on the left and the real PR build on the right.
 
 ## Run
 
@@ -34,7 +34,7 @@ In `pnpm dev` the client counters read 2 instead of 1 for `useMemo` examples (th
 
 ## Compare with stock React
 
-Replace the PR builds with a stock experimental build (the PR is based on one):
+Replace the PR builds with a stock experimental build. The PR is stacked on an in-progress base (client `cache()` dedupe, lane storage, and the experimental `unstable_createStore`) that is not in stock experimental yet, so examples 16 and 17 do not run there:
 
 ```sh
 pnpm remove react react-dom react-server-dom-webpack

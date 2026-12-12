@@ -13,6 +13,7 @@ export const examples = [
   { slug: 'compiled-lanes', title: '12. Compiled update, urgent during Transition', blurb: 'A Transition is pending, an urgent update commits: the compiled cache is reused.' },
   { slug: 'setstate-render', title: '13. setState during render', blurb: 'The "reset state when a prop changes" pattern now settles.' },
   { slug: 'chained', title: '14. Chained requests', blurb: 'The second request depends on the first. Each is made once.' },
-  { slug: 'store-input', title: '15. Store input', blurb: 'The id comes from use(store). A store change while loading makes one new request; an unrelated store keeps the old one.' },
-  { slug: 'cache-dedupe', title: '16. cache() dedupe', blurb: 'Two components read cache(fetchThing)(1) without useMemo: one request.' },
+  { slug: 'nested-activity', title: '15. Activity inside a hidden Activity', blurb: 'A visible Activity inside a hidden one fetches once and reuses it on Show.' },
+  { slug: 'store-input', title: '16. Store input', blurb: 'The id comes from use(store). A store change while loading makes one new request; an unrelated store keeps the old one.' },
+  { slug: 'cache-dedupe', title: '17. cache() dedupe', blurb: 'Two components read cache(fetchThing)(1) without useMemo: one request.' },
 ] as const;
