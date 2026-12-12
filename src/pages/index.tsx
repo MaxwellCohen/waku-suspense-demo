@@ -79,6 +79,44 @@ export default function Home() {
         have computed itself. The saved hooks are dropped once the render commits or is given up.
       </p>
 
+      <h2>When the id comes from a store</h2>
+      <p>
+        The build also has an experimental store: <code>React.unstable_createStore(initial)</code>,
+        read with <code>use(store)</code> and changed with <code>store.update(value)</code>, which is
+        a Transition by default.
+      </p>
+      <pre><code>{`function Profile() {
+  const id = use(idStore);
+  const promise = useMemo(() => fetchThing(id), [id]);
+  return <p>{use(promise).name}</p>;
+}`}</code></pre>
+      <ol className="steps">
+        <li>
+          <strong>Render 1.</strong> <code>use(idStore)</code> returns 1, <code>useMemo</code> calls{' '}
+          <code>fetchThing(1)</code> and gets promise A, and the component suspends. React saves
+          the render.
+        </li>
+        <li>
+          <strong>The store changes while it loads.</strong> <code>idStore.update(2)</code> starts a
+          retry. <code>use(idStore)</code> now returns 2, so the deps no longer match the saved
+          memo. <code>useMemo</code> calls <code>fetchThing(2)</code> once, and promise A is never
+          read, so Thing #1 never appears.
+        </li>
+        <li>
+          <strong>An unrelated store changes instead.</strong> The retry reads the same id, the
+          deps match, and promise A is reused. No new request.
+        </li>
+        <li>
+          <strong>Already on screen.</strong> The update is a Transition, so the old content stays
+          until the new id loads. The screen never shows an id that differs from the store.
+        </li>
+      </ol>
+      <p>
+        Example 15 shows this. Example 16 shows <code>cache()</code> on the client: two components
+        call the same cached fetch in one render and share one request, without{' '}
+        <code>useMemo</code>.
+      </p>
+
       <h2>How to read each demo</h2>
       <p>
         Each example puts the two side by side, and each side has a <strong>fetch calls</strong>{' '}

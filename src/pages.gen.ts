@@ -6,6 +6,8 @@ import type { PathsForPages, GetConfigResponse, SearchCodecsForPages } from 'wak
 // prettier-ignore
 import type { getConfig as File_ExamplesBasic_getConfig } from './pages/examples/basic';
 // prettier-ignore
+import type { getConfig as File_ExamplesCacheDedupe_getConfig } from './pages/examples/cache-dedupe';
+// prettier-ignore
 import type { getConfig as File_ExamplesChained_getConfig } from './pages/examples/chained';
 // prettier-ignore
 import type { getConfig as File_ExamplesCompiledLanes_getConfig } from './pages/examples/compiled-lanes';
@@ -26,6 +28,8 @@ import type { getConfig as File_ExamplesSiblings_getConfig } from './pages/examp
 // prettier-ignore
 import type { getConfig as File_ExamplesStateCallback_getConfig } from './pages/examples/state-callback';
 // prettier-ignore
+import type { getConfig as File_ExamplesStoreInput_getConfig } from './pages/examples/store-input';
+// prettier-ignore
 import type { getConfig as File_ExamplesTransition_getConfig } from './pages/examples/transition';
 // prettier-ignore
 import type { getConfig as File_ExamplesUpdateFallback_getConfig } from './pages/examples/update-fallback';
@@ -43,6 +47,7 @@ import type { getConfig as File_Layout_getConfig } from './pages/_layout';
 // prettier-ignore
 type Page =
 | ({ path: '/examples/basic' } & GetConfigResponse<typeof File_ExamplesBasic_getConfig>)
+| ({ path: '/examples/cache-dedupe' } & GetConfigResponse<typeof File_ExamplesCacheDedupe_getConfig>)
 | ({ path: '/examples/chained' } & GetConfigResponse<typeof File_ExamplesChained_getConfig>)
 | ({ path: '/examples/compiled-lanes' } & GetConfigResponse<typeof File_ExamplesCompiledLanes_getConfig>)
 | ({ path: '/examples/compiler' } & GetConfigResponse<typeof File_ExamplesCompiler_getConfig>)
@@ -53,6 +58,7 @@ type Page =
 | ({ path: '/examples/setstate-render' } & GetConfigResponse<typeof File_ExamplesSetstateRender_getConfig>)
 | ({ path: '/examples/siblings' } & GetConfigResponse<typeof File_ExamplesSiblings_getConfig>)
 | ({ path: '/examples/state-callback' } & GetConfigResponse<typeof File_ExamplesStateCallback_getConfig>)
+| ({ path: '/examples/store-input' } & GetConfigResponse<typeof File_ExamplesStoreInput_getConfig>)
 | ({ path: '/examples/transition' } & GetConfigResponse<typeof File_ExamplesTransition_getConfig>)
 | ({ path: '/examples/update-fallback' } & GetConfigResponse<typeof File_ExamplesUpdateFallback_getConfig>)
 | ({ path: '/examples/use-id' } & GetConfigResponse<typeof File_ExamplesUseId_getConfig>)
