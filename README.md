@@ -1,15 +1,43 @@
 # Suspended memo reuse demo (Waku)
 
-Demo for [MaxwellCohen/react PR #33](https://github.com/MaxwellCohen/react/pull/33), flag `enableSuspendedMemoReuse` (on in the experimental channel).
+This app demonstrates [MaxwellCohen/react PR #33](https://github.com/MaxwellCohen/react/pull/33), which lets a component create a promise in `useMemo` and read it with `use`. The change is behind the flag `enableSuspendedMemoReuse`, which is on in the experimental channel.
 
-This pattern never settles on stock React:
+## The problem
+
+This component never finishes loading in React today:
 
 ```js
 const p = useMemo(() => fetchThing(id), [id]);
 const data = use(p);
 ```
 
-React throws a suspended component's hooks away, so every retry makes a new promise. With the PR, the hooks from the render that suspended are reused. The app has 18 examples (including server rendering with hydration, a hidden `<Activity>`, an `<Activity>` inside a hidden one, a keyed item that moves, a compiled update with an urgent update during a Transition, `setState` during render, chained requests, an id read from an experimental store with `use(store)`, client `cache()` dedupe, and a type-ahead search that cancels the request in flight), each with a live "fetch calls" counter (it should read 1 per id), plus a "Without the PR" page and a Limitations page (one item left: hydration makes one client request). Each example shows a simulated stock React on the left and the real PR build on the right.
+When a component suspends, React throws away the hooks of that render. Each retry runs `useMemo` again, creates a new promise, and suspends on it again. The request is remade forever.
+
+## What the PR changes
+
+When a component suspends, React keeps the hooks of that render, and the next attempt starts from them:
+
+- `useMemo` and `useCallback` return the saved value when their deps are equal, so the retry reads the promise it already created.
+- The React Compiler memo cache is kept the same way.
+- On mount, `useId`, `useState`, `useReducer` and `useRef` carry over, so a setter made while loading still works after the component appears.
+- Server rendering keeps the hooks of the component it retries.
+
+The guarantee: a reused value only appears where its own deps match. A retry never shows a value it would not have computed itself.
+
+## Read the examples
+
+The app has 18 examples, a "Without the PR" page and a Limitations page. Each example has two columns, each with a **fetch calls** counter:
+
+- The left column simulates stock React. It makes a new request on every retry, so its count climbs until you press Stop or it reaches 1000 calls.
+- The right column runs the real PR build.
+
+On the right, look for one request per id: each component that suspends fetches once, and never again on a retry. The example pages call out the cases that differ:
+
+- Example 9 (hydration) makes one request on the server and one in the browser. The browser cannot reuse the server's promise. This is the one remaining limitation.
+- Example 13 (`setState` during render) makes two requests for each new id, because the memo deps change between the two render passes.
+- In `pnpm dev`, client counts for `useMemo` examples read 2. See [Run](#run).
+
+The examples cover mount, update, Transitions, `useId`, `useState` and `useCallback`, React Compiler, sibling lists, server rendering with hydration, hidden `<Activity>`, an `<Activity>` inside a hidden one, a keyed item that moves, an urgent update during a Transition, `setState` during render, chained requests, an id read from an experimental store with `use(store)`, client `cache()` dedupe, and a type-ahead search that cancels the request in flight.
 
 ## Run
 
@@ -25,8 +53,8 @@ In `pnpm dev` the client counters read 2 instead of 1 for `useMemo` examples (th
 
 ## Notes
 
-- `react`, `react-dom`, `react-server-dom-webpack` and `scheduler` come from `pkg.pr.new`, pinned to commit `1c569c8` of the PR (`package.json` dependencies and `pnpm.overrides`). Waku's peer ranges (`~19.3.1`) do not match, so pnpm prints peer warnings. Ignore them.
-- The examples are server-rendered (Waku SSR) and then hydrated. Each counter shows two numbers: `client` (calls in the browser) and `server` (calls made while server-rendering; the production build does this at build time, and the server count is written into the HTML). The PR makes the server fetch once. The browser cannot reuse the server's promise, so it makes one request of its own: that is the one remaining hydration limitation (see example 9). The module-level counters exist separately on the server and the client.
+- `react`, `react-dom`, `react-server-dom-webpack` and `scheduler` come from `pkg.pr.new`, pinned to commit `6d2b5c8` of the PR (`package.json` dependencies and `pnpm.overrides`). Waku's peer ranges (`~19.3.1`) do not match, so pnpm prints peer warnings. Ignore them.
+- The examples are server-rendered (Waku SSR) and then hydrated. Each counter shows two numbers: `client` (calls in the browser) and `server` (calls made while server-rendering; the production build does this at build time, and the server count is written into the HTML). The PR makes the server fetch once. The browser makes one request of its own (see example 9). The module-level counters exist separately on the server and the client.
 - The simulated stock sides render in the browser only (`ClientOnly` in `src/lib/Harness.tsx`); on the server they would loop up to the 1000-call limit.
 - React Compiler runs only on `src/examples/compiled/` (see `waku.config.ts`).
 - Fetch counters are updated through the DOM, not React state. A React update per fetch would re-render the root while a component is suspended and change what the demo measures.

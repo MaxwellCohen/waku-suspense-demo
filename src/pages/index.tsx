@@ -75,9 +75,10 @@ export default function Home() {
         <li>On a mount, <code>useId</code>, <code>useState</code>, <code>useReducer</code> and <code>useRef</code> carry over, so setters made during loading still work after the component appears.</li>
       </ul>
       <p>
-        A saved value is only used where its deps match, so a retry never shows a value it would not
-        have computed itself. The saved render is kept in lane storage and released when its lanes,
-        the Suspense boundary holding it, or a hidden Activity releases it.
+        <strong>The guarantee:</strong> a reused value only appears where its own deps match, so a
+        retry never shows a value it would not have computed itself. The saved render is kept on the
+        component&apos;s fibers. It stays usable while the lanes that rendered it, the Suspense
+        boundary waiting on it, or a hidden Activity still hold it.
       </p>
 
       <h2>When the id comes from a store</h2>
@@ -118,15 +119,19 @@ export default function Home() {
         <code>useMemo</code>.
       </p>
 
-      <h2>How to read each demo</h2>
+      <h2>How to read each example</h2>
       <p>
-        Each example puts the two side by side, and each side has a <strong>fetch calls</strong>{' '}
-        counter.
+        Each example has two columns, each with a <strong>fetch calls</strong> counter.
       </p>
       <ul>
-        <li><strong>Left, stock React (simulated):</strong> the count keeps climbing until you press Stop.</li>
-        <li><strong>Right, the PR build:</strong> the count stops at 1 per id, both on the server and in the browser.</li>
+        <li><strong>Left, stock React (simulated):</strong> a new request on every retry, so the count climbs until you press Stop.</li>
+        <li><strong>Right, the PR build:</strong> the count stops at one request per id, on the server and in the browser.</li>
       </ul>
+      <p>
+        The example pages call out the cases that differ. Hydration (example 9) makes one request on
+        the server and one in the browser. <code>setState</code> during render (example 13) makes
+        two per new id, because the memo deps change between the two render passes.
+      </p>
 
       <h2>Examples</h2>
       <ul className="cards">
