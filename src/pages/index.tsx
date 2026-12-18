@@ -84,7 +84,7 @@ export default function Home() {
       <h2>When the id comes from a store</h2>
       <p>
         The build also has an experimental store: <code>React.unstable_createStore(initial)</code>,
-        read with <code>use(store)</code> and changed with <code>store.update(value)</code>, which is
+        read with <code>use(store)</code> and changed with <code>store.set(value)</code>, which is
         a Transition by default.
       </p>
       <pre><code>{`function Profile() {
@@ -99,7 +99,7 @@ export default function Home() {
           the render.
         </li>
         <li>
-          <strong>The store changes while it loads.</strong> <code>idStore.update(2)</code> starts a
+          <strong>The store changes while it loads.</strong> <code>idStore.set(2)</code> starts a
           retry. <code>use(idStore)</code> now returns 2, so the deps no longer match the saved
           memo. <code>useMemo</code> calls <code>fetchThing(2)</code> once, and promise A is never
           read, so Thing #1 never appears.
