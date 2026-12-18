@@ -2,10 +2,9 @@
 import 'react';
 
 declare module 'react' {
-  interface ReactStore<T, A = T> {
-    update(action: A): void;
+  interface ReactStore<T> {
+    set(value: T): void;
   }
   function unstable_createStore<T>(initialValue: T): ReactStore<T>;
-  function unstable_createStore<T, A>(initialValue: T, reducer: (value: T, action: A) => T): ReactStore<T, A>;
-  function use<T>(store: ReactStore<T, any>): T;
+  function use<T>(store: ReactStore<T>): T;
 }

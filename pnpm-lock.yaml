@@ -5,27 +5,27 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  react: https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8
-  react-dom: https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8
-  react-server-dom-webpack: https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@6d2b5c8
-  scheduler: https://pkg.pr.new/MaxwellCohen/react/scheduler@6d2b5c8
+  react: https://pkg.pr.new/MaxwellCohen/react/react@8418a13429
+  react-dom: https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429
+  react-server-dom-webpack: https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@8418a13429
+  scheduler: https://pkg.pr.new/MaxwellCohen/react/scheduler@8418a13429
 
 importers:
 
   .:
     dependencies:
       react:
-        specifier: https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8
-        version: https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8
+        specifier: https://pkg.pr.new/MaxwellCohen/react/react@8418a13429
+        version: https://pkg.pr.new/MaxwellCohen/react/react@8418a13429
       react-dom:
-        specifier: https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8
-        version: https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8)
+        specifier: https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429
+        version: https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429)
       react-server-dom-webpack:
-        specifier: https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@6d2b5c8
-        version: https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@6d2b5c8(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8))(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8)(webpack@5.113.0)
+        specifier: https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@8418a13429
+        version: https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@8418a13429(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429))(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429)(webpack@5.113.0)
       waku:
         specifier: 1.0.0-rc.5
-        version: 1.0.0-rc.5(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.5)(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(terser@5.51.4)))(@types/node@26.6.11)(babel-plugin-react-compiler@1.0.0)(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8))(react-server-dom-webpack@https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@6d2b5c8(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8))(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8)(webpack@5.113.0))(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8)(terser@5.51.4)
+        version: 1.0.0-rc.5(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.5)(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(terser@5.51.4)))(@types/node@26.6.11)(babel-plugin-react-compiler@1.0.0)(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429))(react-server-dom-webpack@https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@8418a13429(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429))(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429)(webpack@5.113.0))(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429)(terser@5.51.4)
     devDependencies:
       '@babel/core':
         specifier: ^8.1.5
@@ -703,24 +703,24 @@ packages:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
-  react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8:
-    resolution: {integrity: sha512-oQpzZeqHrRcZ2tyX8HOrLbZkmRCZ+JAqXyHF/gib368k8ikJ9TxVgRuT2O8FvcOPY8Jp0o95cGHCG5WXfCwyfA==, tarball: https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8}
-    version: 0.0.0-experimental-759f33ed-20261213
+  react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429:
+    resolution: {integrity: sha512-uyoTf2bzOYaGHndvYrYWUqbfG6M7hu+29voeAHOv4A8dEpE/d3uhIphkZlaDBh6D3xN8SzkNhtqu1LrdrzfYTQ==, tarball: https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429}
+    version: 0.0.0-experimental-aa73b6bb-20261218
     peerDependencies:
-      react: 0.0.0-experimental-759f33ed-20261213
+      react: 0.0.0-experimental-aa73b6bb-20261218
 
-  react-server-dom-webpack@https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@6d2b5c8:
-    resolution: {integrity: sha512-9H14SV49FOwlI+PP37fkU/BeWUHleVzpqHNW9IJ2jLZ12h03CCwz1vKBcbhk9bJsC9OyTcwXEEj5/QBdDcmUKg==, tarball: https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@6d2b5c8}
-    version: 0.0.0-experimental-759f33ed-20261213
+  react-server-dom-webpack@https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@8418a13429:
+    resolution: {integrity: sha512-aytqLzSi/SLfiu8cvz2NFOYZqHtaFivVRxNO/jZU/wuCrqC0aJvVtjUQp3DbCvKb15iQVPaAqVm9uVE/ylMswg==, tarball: https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@8418a13429}
+    version: 0.0.0-experimental-aa73b6bb-20261218
     engines: {node: '>=0.10.0'}
     peerDependencies:
-      react: 0.0.0-experimental-759f33ed-20261213
-      react-dom: 0.0.0-experimental-759f33ed-20261213
+      react: 0.0.0-experimental-aa73b6bb-20261218
+      react-dom: 0.0.0-experimental-aa73b6bb-20261218
       webpack: ^5.59.0
 
-  react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8:
-    resolution: {integrity: sha512-upOjVuMEftBYbSGkkBxDs4S758qx53juvBVRBDzm8NWawO/TGw7U3hlrGCOQ7YC603iZEDU4OpE1SE8hZGsj6w==, tarball: https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8}
-    version: 0.0.0-experimental-759f33ed-20261213
+  react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429:
+    resolution: {integrity: sha512-bAA8buSDifGEtSqHvb/J40LI98DSOnBvOxquKfsoiq10xIvS8YipUtNG01z3wpiSStUenhlu4UfmcR9K9gxuyA==, tarball: https://pkg.pr.new/MaxwellCohen/react/react@8418a13429}
+    version: 0.0.0-experimental-aa73b6bb-20261218
     engines: {node: '>=0.10.0'}
 
   require-from-string@2.0.2:
@@ -735,9 +735,9 @@ packages:
   rsc-html-stream@0.0.8:
     resolution: {integrity: sha512-5wSLqZmmxqVYV/70Ueq2XMw0NRPeTeUlUCxA+CEdDqE/IGDXG8EOUOjENzC3WYwWkeYSAI8ZrWbpIhPRK4UuRw==}
 
-  scheduler@https://pkg.pr.new/MaxwellCohen/react/scheduler@6d2b5c8:
-    resolution: {integrity: sha512-v2zpCeaNXQB74ZVYzSkT9u3PVuS1yS8rqyVC+v+stfhMpdo6bRkpDwrmicaTlyGoSQa8mpenZRrsq/ym6RkShw==, tarball: https://pkg.pr.new/MaxwellCohen/react/scheduler@6d2b5c8}
-    version: 0.0.0-experimental-759f33ed-20261213
+  scheduler@https://pkg.pr.new/MaxwellCohen/react/scheduler@8418a13429:
+    resolution: {integrity: sha512-5iHZOkRHKv10PVkLx6ii21ldoo921Y/yzZ8DrRoMd79CMEwX4hFjC+zElwQ0oA3l+wukoasJGcyDfkth0gNvnw==, tarball: https://pkg.pr.new/MaxwellCohen/react/scheduler@8418a13429}
+    version: 0.0.0-experimental-aa73b6bb-20261218
 
   schema-utils@4.8.5:
     resolution: {integrity: sha512-K1RRP7aTUAY2lGXNzPwjMK6AMMzbETdpF3pTPMEnH/RrpmPx6K1X47/gSebrV+1I9pRcgpwZwqpYBlyZAsliiw==}
@@ -1099,22 +1099,22 @@ snapshots:
       '@rolldown/plugin-babel': 0.3.2(@babel/core@8.1.5)(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(terser@5.51.4))
       babel-plugin-react-compiler: 1.0.0
 
-  '@vitejs/plugin-rsc@0.5.41(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8))(react-server-dom-webpack@https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@6d2b5c8(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8))(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8)(webpack@5.113.0))(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8)(vite@8.4.1(@types/node@26.6.11)(terser@5.51.4))':
+  '@vitejs/plugin-rsc@0.5.41(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429))(react-server-dom-webpack@https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@8418a13429(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429))(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429)(webpack@5.113.0))(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429)(vite@8.4.1(@types/node@26.6.11)(terser@5.51.4))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
       es-module-lexer: 3.0.5
       estree-walker: 3.0.3
       magic-string: 1.4.5
       obug: 3.0.0
-      react: https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8
-      react-dom: https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8)
+      react: https://pkg.pr.new/MaxwellCohen/react/react@8418a13429
+      react-dom: https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429)
       srvx: 1.0.8
       strip-literal: 4.0.0
       turbo-stream: 3.2.1
       vite: 8.4.1(@types/node@26.6.11)(terser@5.51.4)
       vitefu: 1.1.4(vite@8.4.1(@types/node@26.6.11)(terser@5.51.4))
     optionalDependencies:
-      react-server-dom-webpack: https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@6d2b5c8(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8))(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8)(webpack@5.113.0)
+      react-server-dom-webpack: https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@8418a13429(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429))(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429)(webpack@5.113.0)
 
   '@webassemblyjs/ast@1.14.1':
     dependencies:
@@ -1391,21 +1391,21 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8):
+  react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429):
     dependencies:
-      react: https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8
-      scheduler: https://pkg.pr.new/MaxwellCohen/react/scheduler@6d2b5c8
+      react: https://pkg.pr.new/MaxwellCohen/react/react@8418a13429
+      scheduler: https://pkg.pr.new/MaxwellCohen/react/scheduler@8418a13429
 
-  react-server-dom-webpack@https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@6d2b5c8(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8))(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8)(webpack@5.113.0):
+  react-server-dom-webpack@https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@8418a13429(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429))(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429)(webpack@5.113.0):
     dependencies:
       acorn-loose: 8.5.2
       neo-async: 2.6.2
-      react: https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8
-      react-dom: https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8)
+      react: https://pkg.pr.new/MaxwellCohen/react/react@8418a13429
+      react-dom: https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429)
       webpack: 5.113.0
       webpack-sources: 3.7.1
 
-  react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8: {}
+  react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429: {}
 
   require-from-string@2.0.2: {}
 
@@ -1433,7 +1433,7 @@ snapshots:
 
   rsc-html-stream@0.0.8: {}
 
-  scheduler@https://pkg.pr.new/MaxwellCohen/react/scheduler@6d2b5c8: {}
+  scheduler@https://pkg.pr.new/MaxwellCohen/react/scheduler@8418a13429: {}
 
   schema-utils@4.8.5(webpack@5.113.0):
     dependencies:
@@ -1508,18 +1508,18 @@ snapshots:
     optionalDependencies:
       vite: 8.4.1(@types/node@26.6.11)(terser@5.51.4)
 
-  waku@1.0.0-rc.5(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.5)(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(terser@5.51.4)))(@types/node@26.6.11)(babel-plugin-react-compiler@1.0.0)(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8))(react-server-dom-webpack@https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@6d2b5c8(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8))(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8)(webpack@5.113.0))(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8)(terser@5.51.4):
+  waku@1.0.0-rc.5(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.5)(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(terser@5.51.4)))(@types/node@26.6.11)(babel-plugin-react-compiler@1.0.0)(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429))(react-server-dom-webpack@https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@8418a13429(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429))(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429)(webpack@5.113.0))(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429)(terser@5.51.4):
     dependencies:
       '@hono/node-server': 2.1.11(hono@4.13.23)
       '@vitejs/plugin-react': 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.5)(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(terser@5.51.4)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.1(@types/node@26.6.11)(terser@5.51.4))
-      '@vitejs/plugin-rsc': 0.5.41(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8))(react-server-dom-webpack@https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@6d2b5c8(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8))(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8)(webpack@5.113.0))(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8)(vite@8.4.1(@types/node@26.6.11)(terser@5.51.4))
+      '@vitejs/plugin-rsc': 0.5.41(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429))(react-server-dom-webpack@https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@8418a13429(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429))(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429)(webpack@5.113.0))(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429)(vite@8.4.1(@types/node@26.6.11)(terser@5.51.4))
       dotenv: 18.0.10
       hono: 4.13.23
       magic-string: 1.4.5
       picocolors: 1.1.1
-      react: https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8
-      react-dom: https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8)
-      react-server-dom-webpack: https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@6d2b5c8(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@6d2b5c8(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8))(react@https://pkg.pr.new/MaxwellCohen/react/react@6d2b5c8)(webpack@5.113.0)
+      react: https://pkg.pr.new/MaxwellCohen/react/react@8418a13429
+      react-dom: https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429)
+      react-server-dom-webpack: https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@8418a13429(react-dom@https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429))(react@https://pkg.pr.new/MaxwellCohen/react/react@8418a13429)(webpack@5.113.0)
       rsc-html-stream: 0.0.8
       vite: 8.4.1(@types/node@26.6.11)(terser@5.51.4)
     transitivePeerDependencies:
