@@ -1,11 +1,25 @@
 const measured = [
-  ['Transition interrupted 3 times, heavy rows', '2 → 1', '224 → 65', '224 → 64', '1.42 → 0.57 (2.5× faster)'],
-  ['Transition interrupted 3 times, last row suspends', '2 → 1', '224 → 65', '224 → 64', '0.23 → 0.24'],
-  ['Last row suspends, no interruption', '2 → 1', '128 → 65', '128 → 64', '0.11 → 0.15'],
+  ['Transition interrupted 3 times, heavy rows', '2 → 1', '224 → 65', '224 → 64', '1.43 → 0.57 (2.5× faster)'],
+  ['Transition interrupted 3 times, last row suspends', '2 → 1', '224 → 65', '224 → 64', '0.23 → 0.23'],
+  ['Last row suspends, no interruption', '2 → 1', '128 → 65', '128 → 64', '0.11 → 0.16'],
   ['Every row suspends', '128 → 64', '128 → 128', '128 → 64', '0.20 → 0.27'],
-  ['Compiler-memoized rows', '128 → 64', '128 → 128', '128 → 64', '0.19 → 0.35'],
-  ['First mount, rows suspend', '129 → 64', '129 → 129', '129 → 64', '0.41 → 0.49'],
-  ['Plain update, nothing suspends', '–', '64 → 64', '64 → 64', '0.12 → 0.12'],
+  ['Compiler-memoized rows', '128 → 64', '128 → 128', '128 → 64', '0.20 → 0.30'],
+  ['First mount, rows suspend', '129 → 64', '129 → 129', '129 → 64', '0.41 → 0.48'],
+  ['Plain update, nothing suspends', '–', '64 → 64', '64 → 64', '0.10 → 0.12'],
+];
+
+const search = [
+  ['One boundary, search once', 'Never shows results: 97 requests in 4 s, still going', '30 requests, results after 1.1 s'],
+  ['One boundary, type 5 letters', 'Never shows results: 115–128 requests in 4 s', '34 requests, results after 1.25 s'],
+  ['Boundary per row, search once', 'Never shows results: 5,500–9,100 requests in 4 s', '30 requests, results after 0.36 s'],
+  ['Boundary per row, type 5 letters', 'Never shows results: 4,400–8,300 requests in 4 s', '150 requests or fewer, results after about 0.2 s'],
+];
+
+const searchCached = [
+  ['One boundary, search once', '1.27 s, 295 ms CPU, 495 renders', '1.09 s, 72 ms CPU, 60 renders'],
+  ['One boundary, type 5 letters', '1.39 s, 118 ms CPU, 505 renders', '1.23 s, 83 ms CPU, 70 renders'],
+  ['Boundary per row, search once', '0.36 s, 81 ms CPU, 155 renders', '0.37 s, 91 ms CPU, 156 renders'],
+  ['Boundary per row, type 5 letters', '0.21 s, 130 ms CPU, 855 renders', '0.21 s, 136 ms CPU, 698 renders'],
 ];
 
 const cost = [
@@ -48,8 +62,8 @@ export default function Results() {
   return <p>{data.name}</p>;
 }`}</code></pre>
       <ul>
-        <li><strong>Latest React:</strong> stuck on the fallback, 79 requests in 1.5 s and climbing.</li>
-        <li><strong>With #33:</strong> shows the profile after 318 ms, with 1 request and 3 renders.</li>
+        <li><strong>Latest React:</strong> stuck on the fallback, 73 requests in 1.5 s and climbing.</li>
+        <li><strong>With #33:</strong> shows the profile after 320 ms, with 1 request and 2 renders.</li>
       </ul>
       <p>
         Today this code needs a cache library or a promise passed down from a parent. With #33 the
@@ -73,7 +87,53 @@ export default function Results() {
         removed is a real network or database round trip.
       </p>
       <Table head={['Workload', 'Requests', 'Renders', 'Memo computations', 'Time (ms)']} rows={measured} />
-      <p className="muted small">Heavy rows do about 5 µs of memo work each.</p>
+      <p className="muted small">
+        Heavy rows do about 5 µs of memo work each. A plain update is 0.02 ms slower; about half of
+        that comes from the resumable renders draft itself.
+      </p>
+      <p>
+        One limit: when an interrupted render resumes, a component that was still mounting starts
+        its compiler cache again, because cached callbacks could call old state and refs. A
+        component that suspended while mounting still gets its hooks and cache back together, so
+        the Profile example above still makes 1 request.
+      </p>
+
+      <h2>A search page</h2>
+      <p>
+        A closer look at a real app: 30 results, rendered with React DOM. Each row fetches its own
+        data (20–60 ms) with the Profile pattern above, then filters and sorts 300 items in{' '}
+        <code>useMemo</code>. The user searches once, or types 5 letters 30 ms apart.
+      </p>
+      <Table head={['Setup', 'Latest React', '#33']} rows={search} />
+      <p>
+        Rows written for the React Compiler instead of <code>useMemo</code> give the same results,
+        except for up to 7 extra requests when typing with a boundary per row.
+      </p>
+      <p>
+        With a promise cache instead, which works on both builds, both always show results. Each
+        search makes 30 requests. Typing makes 34 with one boundary and 150 with a boundary per
+        row, on both builds.
+      </p>
+      <Table head={['Setup, with a promise cache', 'Latest React', '#33']} rows={searchCached} />
+      <p>
+        With one boundary, #33 is faster and uses less CPU, because it keeps the rows it already
+        rendered instead of rendering them again. With a boundary per row, both builds take the
+        same time, and #33 uses slightly more CPU.
+      </p>
+      <p>
+        This benchmark found a bug in #33: with a boundary per row, typing made about 600
+        requests where 150 were needed. A render with the old text and one with the new text kept
+        replacing each other&apos;s saved state. The fix is now part of #33, and the numbers
+        above include it.
+      </p>
+      <p className="muted small">
+        Production builds, real timers, medians of 5 runs in jsdom. With one boundary, both builds
+        fetch the rows one after another, because the Transition waits for each row before
+        rendering the next. Without a cache, the latest React&apos;s request counts vary widely
+        between runs, so the table gives the range. Typing with a boundary per row takes 0.2 s
+        in most runs and up to 0.3 s in others on both builds, depending on how the keystrokes
+        line up with the responses. CPU times move by up to a third between runs.
+      </p>
 
       <h2>Cost</h2>
       <p>
@@ -88,9 +148,8 @@ export default function Results() {
       </p>
 
       <p className="muted small">
-        Tests pass: the full reconciler suite on experimental, plus the Suspense, hooks,
-        Transition and Activity suites on experimental, prod, stable and www. The examples on this
-        site run #33 at commit fea0e27.
+        Tests pass: the full reconciler suite on experimental, stable and www, with the www variant
+        on and off. The examples on this site run #33 at commit f9bf299.
       </p>
     </>
   );

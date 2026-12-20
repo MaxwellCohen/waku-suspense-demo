@@ -145,7 +145,7 @@ export default function Home() {
           </li>
         ))}
         <li><Link to="/without-the-pr"><strong>Without the PR</strong></Link><span>What stock React does in each case.</span></li>
-        <li><Link to="/results"><strong>Results</strong></Link><span>#33 against the latest React: the Profile code goes from stuck with 79 requests to 1 request, and interrupted renders get up to 2.5× faster.</span></li>
+        <li><Link to="/results"><strong>Results</strong></Link><span>#33 against the latest React: the Profile code goes from stuck with 73 requests to 1 request, and interrupted renders get up to 2.5× faster.</span></li>
         <li><Link to="/limitations"><strong>Limitations</strong></Link><span>Hydration still makes one client request, and a context change alone does not stop compiler cache reuse.</span></li>
       </ul>
     </>
