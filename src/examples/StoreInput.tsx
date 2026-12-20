@@ -29,13 +29,13 @@ function Demo() {
   return (
     <>
       <div className="row">
-        {/* store.update is a Transition by default */}
+        {/* store.set is a Transition by default */}
         {[1, 2, 3].map((n) => (
-          <button key={n} disabled={n === id} onClick={() => stores.id.update(n)}>
+          <button key={n} disabled={n === id} onClick={() => stores.id.set(n)}>
             id store → {n}
           </button>
         ))}
-        <button onClick={() => stores.theme.update(theme === 'light' ? 'dark' : 'light')}>
+        <button onClick={() => stores.theme.set(theme === 'light' ? 'dark' : 'light')}>
           Toggle theme store (unrelated)
         </button>
       </div>
