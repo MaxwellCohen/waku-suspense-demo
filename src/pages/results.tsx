@@ -23,9 +23,10 @@ const searchCached = [
 ];
 
 const cost = [
-  ['None', '50% slower', '33% slower'],
-  ['≈ 1 µs', '16% slower', '8% slower'],
-  ['≈ 3 µs', '15% faster', '13% faster'],
+  ['None', '0.28 → 0.38', '0.23 → 0.37', '0.39 → 0.51'],
+  ['≈ 1 µs per request', '0.40 → 0.55', '0.43 → 0.45', '0.59 → 0.64'],
+  ['≈ 5 µs per request', '0.83 → 0.76', '1.06 → 0.64', '0.96 → 0.93'],
+  ['≈ 2.3 µs per memo', '0.54 → 0.53', '0.53 → 0.51', '0.72 → 0.77'],
 ];
 
 function Table({ head, rows }: { head: string[]; rows: string[][] }) {
@@ -83,8 +84,11 @@ export default function Results() {
       </p>
       <p>
         Production builds, latest React → #33, 64 rows. Times are median ms per update. Requests
-        resolve instantly here, so the time column counts only CPU. In an app, each request
-        removed is a real network or database round trip.
+        resolve instantly and cost no CPU here, so the time column counts only React&apos;s own
+        work. That flatters the latest React: when it retries, the first request has already
+        resolved, so its second request is a free cache hit. Its 128 requests are really 64
+        requests and 64 free hits, and the time column shows only #33&apos;s bookkeeping, about
+        1.5 µs per suspended row. See Cost below for requests and memos that cost something.
       </p>
       <Table head={['Workload', 'Requests', 'Renders', 'Memo computations', 'Time (ms)']} rows={measured} />
       <p className="muted small">
@@ -138,13 +142,28 @@ export default function Results() {
       <h2>Cost</h2>
       <p>
         When nothing is interrupted, saving and finding a suspended row&apos;s state costs about
-        1–2 µs of CPU. In exchange, the row does not run its memos again on retry. That pays off
-        once those memos do more than about 2 µs of work, about as much as filtering a few
-        hundred items. Nothing is saved unless something suspends.
+        1.5 µs of CPU. In exchange, the row does not make its request or run its memos again on
+        retry. The table gives each request or memo a real CPU cost. Times are ms per update,
+        latest React → #33.
       </p>
-      <Table head={['Memo work per row', 'Every row suspends', 'First mount']} rows={cost} />
+      <Table
+        head={['Cost per request or memo', 'Every row suspends', 'Compiler-memoized rows', 'First mount']}
+        rows={cost}
+      />
+      <p>
+        #33 breaks even at about 2–5 µs of CPU per request, or about 2 µs of memo work per row,
+        about as much as filtering a few hundred items. A real <code>fetch()</code> call alone
+        costs several µs of CPU before it reaches the network. Nothing is saved unless something
+        suspends.
+      </p>
+      <p>
+        CPU is not the main win, though. The main win is time spent waiting: on retry, the latest
+        React either sends the request over the network again or, with no cache, never finishes,
+        like the Profile example above.
+      </p>
       <p className="muted small">
-        Measured in a separate run. Timings move by up to a third between runs on the same build.
+        Measured in a separate run, medians of 3 runs. Timings move by up to a third between runs
+        on the same build, so the break-even is a range, not a point.
       </p>
 
       <p className="muted small">
