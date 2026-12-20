@@ -26,7 +26,7 @@ The guarantee: a reused value only appears where its own deps match. A retry nev
 
 ## Read the examples
 
-The app has 18 examples, a "Without the PR" page, a Results page (measurements with and without the PR) and a Limitations page. Each example has two columns, each with a **fetch calls** counter:
+The app has 18 examples, a "Without the PR" page, a Results page (the PR measured against the latest React) and a Limitations page. Each example has two columns, each with a **fetch calls** counter:
 
 - The left column simulates stock React. It makes a new request on every retry, so its count climbs until you press Stop or it reaches 1000 calls.
 - The right column runs the real PR build.
@@ -62,7 +62,7 @@ In `pnpm dev` the client counters read 2 instead of 1 for `useMemo` examples (th
 
 ## Compare with stock React
 
-Replace the PR builds with a stock experimental build. The PR is built on Seb Markbåge's resumable renders draft, merged with the in-progress experimental store (`unstable_createStore`, read with `use(store)` and changed with `store.set(value)`). Neither is in stock experimental yet, so example 16 does not run there. The draft on its own loops on these examples the same way stock React does (see the Results page):
+Replace the PR builds with a stock experimental build. The PR is built on Seb Markbåge's resumable renders draft, merged with the in-progress experimental store (`unstable_createStore`, read with `use(store)` and changed with `store.set(value)`). Neither is in stock experimental yet, so example 16 does not run there. The draft on its own loops on these examples the same way stock React does:
 
 ```sh
 pnpm remove react react-dom react-server-dom-webpack
