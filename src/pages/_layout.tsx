@@ -16,6 +16,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <hr />
         <Link to="/without-the-pr">Without the PR</Link>
         <Link to="/limitations">Limitations</Link>
+        <Link to="/results">Results</Link>
       </nav>
       <main>{children}</main>
     </div>

@@ -9,9 +9,9 @@
     "start": "waku start"
   },
   "dependencies": {
-    "react": "https://pkg.pr.new/MaxwellCohen/react/react@8418a13429",
-    "react-dom": "https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429",
-    "react-server-dom-webpack": "https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@8418a13429",
+    "react": "file:vendor/react-fea0e27/react-0.0.0-experimental-fea0e27b-20261220.tgz",
+    "react-dom": "file:vendor/react-fea0e27/react-dom-0.0.0-experimental-fea0e27b-20261220.tgz",
+    "react-server-dom-webpack": "file:vendor/react-fea0e27/react-server-dom-webpack-0.0.0-experimental-fea0e27b-20261220.tgz",
     "waku": "1.0.0-rc.5"
   },
   "devDependencies": {
@@ -25,10 +25,10 @@
   },
   "pnpm": {
     "overrides": {
-      "react": "https://pkg.pr.new/MaxwellCohen/react/react@8418a13429",
-      "react-dom": "https://pkg.pr.new/MaxwellCohen/react/react-dom@8418a13429",
-      "react-server-dom-webpack": "https://pkg.pr.new/MaxwellCohen/react/react-server-dom-webpack@8418a13429",
-      "scheduler": "https://pkg.pr.new/MaxwellCohen/react/scheduler@8418a13429"
+      "react": "file:vendor/react-fea0e27/react-0.0.0-experimental-fea0e27b-20261220.tgz",
+      "react-dom": "file:vendor/react-fea0e27/react-dom-0.0.0-experimental-fea0e27b-20261220.tgz",
+      "react-server-dom-webpack": "file:vendor/react-fea0e27/react-server-dom-webpack-0.0.0-experimental-fea0e27b-20261220.tgz",
+      "scheduler": "file:vendor/react-fea0e27/scheduler-0.0.0-experimental-fea0e27b-20261220.tgz"
     },
     "onlyBuiltDependencies": [
       "esbuild"

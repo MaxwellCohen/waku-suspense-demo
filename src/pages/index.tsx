@@ -66,19 +66,22 @@ export default function Home() {
 
       <h2>The change</h2>
       <p>
-        When a component suspends, React keeps the hooks of that render. The retry starts from them
-        instead of from nothing:
+        When a component suspends, React saves its state. The retry starts from it instead of from
+        nothing:
       </p>
       <ul>
         <li><code>useMemo</code> and <code>useCallback</code> keep their values when the deps are equal, so promise A is reused and the retry reads its result.</li>
-        <li>The React Compiler memo cache is kept the same way.</li>
-        <li>On a mount, <code>useId</code>, <code>useState</code>, <code>useReducer</code> and <code>useRef</code> carry over, so setters made during loading still work after the component appears.</li>
+        <li>The React Compiler memo cache is kept too, and reused when the props and update lanes still match.</li>
+        <li><code>useId</code> and <code>useState</code> carry over, so setters made during loading still work after the component appears.</li>
+        <li>Promises created by a parent, hidden <code>&lt;Activity&gt;</code> prerenders and server rendering work the same way: one request.</li>
       </ul>
       <p>
         <strong>The guarantee:</strong> a reused value only appears where its own deps match, so a
-        retry never shows a value it would not have computed itself. The saved render is kept on the
-        component&apos;s fibers. It stays usable while the lanes that rendered it, the Suspense
-        boundary waiting on it, or a hidden Activity still hold it.
+        retry never shows a value it would not have computed itself. New deps, abandoned
+        Transitions and removed content still make a new request. The PR is built on Seb
+        Markbåge&apos;s resumable renders draft. The saved state stays usable while the lanes that
+        rendered it, the Suspense boundary waiting on it, or a hidden Activity still hold it.{' '}
+        <Link to="/results">See the results</Link>.
       </p>
 
       <h2>When the id comes from a store</h2>
@@ -142,7 +145,8 @@ export default function Home() {
           </li>
         ))}
         <li><Link to="/without-the-pr"><strong>Without the PR</strong></Link><span>What stock React does in each case.</span></li>
-        <li><Link to="/limitations"><strong>Limitations</strong></Link><span>Hydration still makes one client request, the same as stock React with a cached fetch.</span></li>
+        <li><Link to="/results"><strong>Results</strong></Link><span>The Profile code above: 81 requests and stuck without #33, 1 request with it. Plus a 64-row benchmark.</span></li>
+        <li><Link to="/limitations"><strong>Limitations</strong></Link><span>Hydration still makes one client request, and a context change alone does not stop compiler cache reuse.</span></li>
       </ul>
     </>
   );

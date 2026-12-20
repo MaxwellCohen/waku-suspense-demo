@@ -44,6 +44,8 @@ import type { getConfig as File_Index_getConfig } from './pages/index';
 // prettier-ignore
 import type { getConfig as File_Limitations_getConfig } from './pages/limitations';
 // prettier-ignore
+import type { getConfig as File_Results_getConfig } from './pages/results';
+// prettier-ignore
 import type { getConfig as File_WithoutThePr_getConfig } from './pages/without-the-pr';
 // prettier-ignore
 import type { getConfig as File_Layout_getConfig } from './pages/_layout';
@@ -70,6 +72,7 @@ type Page =
 | ({ path: '/examples/use-id' } & GetConfigResponse<typeof File_ExamplesUseId_getConfig>)
 | ({ path: '/' } & GetConfigResponse<typeof File_Index_getConfig>)
 | ({ path: '/limitations' } & GetConfigResponse<typeof File_Limitations_getConfig>)
+| ({ path: '/results' } & GetConfigResponse<typeof File_Results_getConfig>)
 | ({ path: '/without-the-pr' } & GetConfigResponse<typeof File_WithoutThePr_getConfig>);
 
 // prettier-ignore
