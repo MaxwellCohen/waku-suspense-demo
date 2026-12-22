@@ -1,32 +1,32 @@
 const measured = [
-  ['Transition interrupted 3 times, heavy rows', '2 → 1', '224 → 65', '224 → 64', '1.43 → 0.57 (2.5× faster)'],
-  ['Transition interrupted 3 times, last row suspends', '2 → 1', '224 → 65', '224 → 64', '0.23 → 0.23'],
-  ['Last row suspends, no interruption', '2 → 1', '128 → 65', '128 → 64', '0.11 → 0.16'],
-  ['Every row suspends', '128 → 64', '128 → 128', '128 → 64', '0.20 → 0.27'],
-  ['Compiler-memoized rows', '128 → 64', '128 → 128', '128 → 64', '0.20 → 0.30'],
-  ['First mount, rows suspend', '129 → 64', '129 → 129', '129 → 64', '0.41 → 0.48'],
-  ['Plain update, nothing suspends', '–', '64 → 64', '64 → 64', '0.10 → 0.12'],
+  ['Transition interrupted 3 times, heavy rows', '2 → 1', '224 → 65', '224 → 64', '1.44 → 0.58 (2.5× faster)'],
+  ['Transition interrupted 3 times, last row suspends', '2 → 1', '224 → 65', '224 → 64', '0.23 → 0.22'],
+  ['Last row suspends, no interruption', '2 → 1', '128 → 65', '128 → 64', '0.13 → 0.16'],
+  ['Every row suspends', '128 → 64', '128 → 128', '128 → 64', '0.20 → 0.33'],
+  ['Compiler-memoized rows', '128 → 64', '128 → 128', '128 → 64', '0.21 → 0.31'],
+  ['First mount, rows suspend', '129 → 64', '129 → 129', '129 → 64', '0.40 → 0.57'],
+  ['Plain update, nothing suspends', '–', '64 → 64', '64 → 64', '0.11 → 0.13'],
 ];
 
 const search = [
-  ['One boundary, search once', 'Never shows results: 97 requests in 4 s, still going', '30 requests, results after 1.1 s'],
-  ['One boundary, type 5 letters', 'Never shows results: 115–128 requests in 4 s', '34 requests, results after 1.25 s'],
-  ['Boundary per row, search once', 'Never shows results: 5,500–9,100 requests in 4 s', '30 requests, results after 0.36 s'],
-  ['Boundary per row, type 5 letters', 'Never shows results: 4,400–8,300 requests in 4 s', '150 requests or fewer, results after about 0.2 s'],
+  ['One boundary, search once', 'Never shows results: 97–98 requests in 4 s, still going', '30 requests, results after 1.1 s'],
+  ['One boundary, type 5 letters', 'Never shows results: 110–127 requests in 4 s', '34 requests, results after 1.25 s'],
+  ['Boundary per row, search once', 'Never shows results: 8,400–9,200 requests in 4 s', '30 requests, results after 0.37 s'],
+  ['Boundary per row, type 5 letters', 'Never shows results: 6,600–8,400 requests in 4 s', '150 requests, results after 0.21 s'],
 ];
 
 const searchCached = [
-  ['One boundary, search once', '1.27 s, 295 ms CPU, 495 renders', '1.09 s, 72 ms CPU, 60 renders'],
-  ['One boundary, type 5 letters', '1.39 s, 118 ms CPU, 505 renders', '1.23 s, 83 ms CPU, 70 renders'],
-  ['Boundary per row, search once', '0.36 s, 81 ms CPU, 155 renders', '0.37 s, 91 ms CPU, 156 renders'],
-  ['Boundary per row, type 5 letters', '0.21 s, 130 ms CPU, 855 renders', '0.21 s, 136 ms CPU, 698 renders'],
+  ['One boundary, search once', '1.31 s, 337 ms CPU, 495 renders', '1.10 s, 139 ms CPU, 60 renders'],
+  ['One boundary, type 5 letters', '1.46 s, 374 ms CPU, 505 renders', '1.25 s, 175 ms CPU, 70 renders'],
+  ['Boundary per row, search once', '0.36 s, 83 ms CPU, 158 renders', '0.37 s, 91 ms CPU, 148 renders'],
+  ['Boundary per row, type 5 letters', '0.20 s, 131 ms CPU, 1,132 renders', '0.21 s, 145 ms CPU, 745 renders'],
 ];
 
 const cost = [
-  ['None', '0.28 → 0.38', '0.23 → 0.37', '0.39 → 0.51'],
-  ['≈ 1 µs per request', '0.40 → 0.55', '0.43 → 0.45', '0.59 → 0.64'],
-  ['≈ 5 µs per request', '0.83 → 0.76', '1.06 → 0.64', '0.96 → 0.93'],
-  ['≈ 2.3 µs per memo', '0.54 → 0.53', '0.53 → 0.51', '0.72 → 0.77'],
+  ['None', '0.24 → 0.39', '0.20 → 0.33', '0.36 → 0.54'],
+  ['≈ 1 µs per request', '0.36 → 0.45', '0.33 → 0.39', '0.51 → 0.60'],
+  ['≈ 5 µs per request', '0.89 → 0.72', '0.85 → 0.66', '1.10 → 0.88'],
+  ['≈ 2 µs per memo', '0.50 → 0.53', '0.47 → 0.50', '0.65 → 0.67'],
 ];
 
 function Table({ head, rows }: { head: string[]; rows: string[][] }) {
@@ -88,7 +88,7 @@ export default function Results() {
         work. That flatters the latest React: when it retries, the first request has already
         resolved, so its second request is a free cache hit. Its 128 requests are really 64
         requests and 64 free hits, and the time column shows only #33&apos;s bookkeeping, about
-        1.5 µs per suspended row. See Cost below for requests and memos that cost something.
+        2 µs per suspended row. See Cost below for requests and memos that cost something.
       </p>
       <Table head={['Workload', 'Requests', 'Renders', 'Memo computations', 'Time (ms)']} rows={measured} />
       <p className="muted small">
@@ -96,10 +96,18 @@ export default function Results() {
         that comes from the resumable renders draft itself.
       </p>
       <p>
-        One limit: when an interrupted render resumes, a component that was still mounting starts
-        its compiler cache again, because cached callbacks could call old state and refs. A
-        component that suspended while mounting still gets its hooks and cache back together, so
-        the Profile example above still makes 1 request.
+        How it works now: a suspended row&apos;s hooks, memos and compiler cache are saved with the
+        render&apos;s lanes, next to <code>cache()</code>, until the update commits or the boundary
+        shows its content. Parents above the suspended row keep theirs too. A row that is still
+        mounting resumes with a copy of its hooks. An update reuses a memo from any saved attempt
+        whose deps are equal. See <a href="/limitations">Limitations</a> for what it does not
+        cover.
+      </p>
+      <p>
+        This design is slightly slower than the previous version of #33 (commit f9bf299) when
+        many rows suspend. In my runs, every row suspending went from 0.27 to 0.33 ms per update
+        and first mount from 0.48 to 0.57 ms, for 64 rows. Compiler-memoized rows stayed about
+        the same (0.30 → 0.31 ms). Request, render and memo counts did not change.
       </p>
 
       <h2>A search page</h2>
@@ -111,7 +119,8 @@ export default function Results() {
       <Table head={['Setup', 'Latest React', '#33']} rows={search} />
       <p>
         Rows written for the React Compiler instead of <code>useMemo</code> give the same results,
-        except for up to 7 extra requests when typing with a boundary per row.
+        with the same request counts. In a separate stress test with many overlapping updates,
+        compiled rows made about 4% more requests than <code>useMemo</code>.
       </p>
       <p>
         With a promise cache instead, which works on both builds, both always show results. Each
@@ -127,8 +136,8 @@ export default function Results() {
       <p>
         This benchmark found a bug in #33: with a boundary per row, typing made about 600
         requests where 150 were needed. A render with the old text and one with the new text kept
-        replacing each other&apos;s saved state. The fix is now part of #33, and the numbers
-        above include it.
+        replacing each other&apos;s saved state. The current version of #33 does not do this,
+        and the numbers above are from it.
       </p>
       <p className="muted small">
         Production builds, real timers, medians of 5 runs in jsdom. With one boundary, both builds
@@ -151,8 +160,9 @@ export default function Results() {
         rows={cost}
       />
       <p>
-        #33 breaks even at about 2–5 µs of CPU per request, or about 2 µs of memo work per row,
-        about as much as filtering a few hundred items. A real <code>fetch()</code> call alone
+        #33 breaks even somewhere between 1 and 5 µs of CPU per request. With about 2 µs of memo
+        work per row, about as much as filtering a few hundred items, it is roughly even and still
+        slightly slower. A real <code>fetch()</code> call alone
         costs several µs of CPU before it reaches the network. Nothing is saved unless something
         suspends.
       </p>
@@ -167,8 +177,10 @@ export default function Results() {
       </p>
 
       <p className="muted small">
-        Tests pass: the full reconciler suite on experimental, stable and www, with the www variant
-        on and off. The examples on this site run #33 at commit f9bf299.
+        Tests: 109 tests cover reusing values, and a fuzzer found no wrong screens in 1,800 runs.
+        In the full suites, one gated <code>LegacyHidden</code> test fails every time, and also
+        fails with resuming turned off. Three other tests failed in some full runs but pass when
+        run alone. The examples on this site run #33 at commit 506ff00.
       </p>
     </>
   );

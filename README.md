@@ -33,7 +33,7 @@ The app has 18 examples, a "Without the PR" page, a Results page (the PR measure
 
 On the right, look for one request per id: each component that suspends fetches once, and never again on a retry. The example pages call out the cases that differ:
 
-- Example 9 (hydration) makes one request on the server and one in the browser. The browser cannot reuse the server's promise. This is one of two remaining limitations (see the Limitations page).
+- Example 9 (hydration) makes one request on the server and one in the browser. The browser cannot reuse the server's promise. This is one of three remaining limitations (see the Limitations page).
 - Example 13 (`setState` during render) makes two requests for each new id, because the memo deps change between the two render passes.
 - In `pnpm dev`, client counts for `useMemo` examples read 2. See [Run](#run).
 
@@ -53,7 +53,7 @@ In `pnpm dev` the client counters read 2 instead of 1 for `useMemo` examples (th
 
 ## Notes
 
-- `react`, `react-dom`, `react-server-dom-webpack` and `scheduler` come from `pkg.pr.new`, pinned to commit `f9bf299d11` of the PR (`package.json` dependencies and `pnpm.overrides`). Waku's peer ranges (`~19.3.1`) do not match, so pnpm prints peer warnings. Ignore them.
+- `react`, `react-dom`, `react-server-dom-webpack` and `scheduler` come from the PR's `pkg.pr.new` preview build of commit `506ff00` (for example `https://pkg.pr.new/MaxwellCohen/react/react@506ff000df`), set in the `package.json` dependencies and `pnpm.overrides`. The packages report version `0.0.0-experimental-f8edb4fa`: CI builds GitHub's merge commit for the PR, which has the same code as `506ff00`. Waku's peer ranges (`~19.3.1`) do not match, so pnpm prints peer warnings. Ignore them.
 - The examples are server-rendered (Waku SSR) and then hydrated. Each counter shows two numbers: `client` (calls in the browser) and `server` (calls made while server-rendering; the production build does this at build time, and the server count is written into the HTML). The PR makes the server fetch once. The browser makes one request of its own (see example 9). The module-level counters exist separately on the server and the client.
 - The simulated stock sides render in the browser only (`ClientOnly` in `src/lib/Harness.tsx`); on the server they would loop up to the 1000-call limit.
 - React Compiler runs only on `src/examples/compiled/` (see `waku.config.ts`).
