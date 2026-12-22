@@ -1,32 +1,38 @@
 const measured = [
   ['Transition interrupted 3 times, heavy rows', '2 → 1', '224 → 65', '224 → 64', '1.44 → 0.58 (2.5× faster)'],
-  ['Transition interrupted 3 times, last row suspends', '2 → 1', '224 → 65', '224 → 64', '0.23 → 0.22'],
-  ['Last row suspends, no interruption', '2 → 1', '128 → 65', '128 → 64', '0.13 → 0.16'],
-  ['Every row suspends', '128 → 64', '128 → 128', '128 → 64', '0.20 → 0.33'],
-  ['Compiler-memoized rows', '128 → 64', '128 → 128', '128 → 64', '0.21 → 0.31'],
-  ['First mount, rows suspend', '129 → 64', '129 → 129', '129 → 64', '0.40 → 0.57'],
-  ['Plain update, nothing suspends', '–', '64 → 64', '64 → 64', '0.11 → 0.13'],
+  ['Transition interrupted 3 times, last row suspends', '2 → 1', '224 → 65', '224 → 64', '0.24 → 0.22'],
+  ['Last row suspends, no interruption', '2 → 1', '128 → 65', '128 → 64', '0.11 → 0.16'],
+  ['Every row suspends', '128 → 64', '128 → 128', '128 → 64', '0.21 → 0.28'],
+  ['Compiler-memoized rows', '128 → 64', '128 → 128', '128 → 64', '0.20 → 0.29'],
+  ['First mount, rows suspend', '129 → 64', '129 → 129', '129 → 64', '0.40 → 0.50'],
+  ['Plain update, nothing suspends', '–', '64 → 64', '64 → 64', '0.12 → 0.12'],
 ];
 
 const search = [
-  ['One boundary, search once', 'Never shows results: 97–98 requests in 4 s, still going', '30 requests, results after 1.1 s'],
-  ['One boundary, type 5 letters', 'Never shows results: 110–127 requests in 4 s', '34 requests, results after 1.25 s'],
-  ['Boundary per row, search once', 'Never shows results: 8,400–9,200 requests in 4 s', '30 requests, results after 0.37 s'],
-  ['Boundary per row, type 5 letters', 'Never shows results: 6,600–8,400 requests in 4 s', '150 requests, results after 0.21 s'],
+  ['One boundary, search once', 'Never shows results: 96–97 requests in 4 s, still going', '30 requests, results after 1.1 s'],
+  ['One boundary, type 5 letters', 'Never shows results: 108–115 requests in 4 s', '34 requests, results after 1.25 s'],
+  ['Boundary per row, search once', 'Never shows results: 7,000–9,100 requests in 4 s', '30 requests, results after 0.36 s'],
+  ['Boundary per row, type 5 letters', 'Never shows results: 7,500–8,500 requests in 4 s', '150 requests, results after 0.21 s'],
 ];
 
 const searchCached = [
-  ['One boundary, search once', '1.31 s, 337 ms CPU, 495 renders', '1.10 s, 139 ms CPU, 60 renders'],
-  ['One boundary, type 5 letters', '1.46 s, 374 ms CPU, 505 renders', '1.25 s, 175 ms CPU, 70 renders'],
-  ['Boundary per row, search once', '0.36 s, 83 ms CPU, 158 renders', '0.37 s, 91 ms CPU, 148 renders'],
-  ['Boundary per row, type 5 letters', '0.20 s, 131 ms CPU, 1,132 renders', '0.21 s, 145 ms CPU, 745 renders'],
+  ['One boundary, search once', '1.31 s, 327 ms CPU, 495 renders', '1.10 s, 136 ms CPU, 60 renders'],
+  ['One boundary, type 5 letters', '1.47 s, 371 ms CPU, 505 renders', '1.26 s, 178 ms CPU, 70 renders'],
+  ['Boundary per row, search once', '0.36 s, 81 ms CPU, 169 renders', '0.37 s, 92 ms CPU, 163 renders'],
+  ['Boundary per row, type 5 letters', '0.20 s, 133 ms CPU, 1,098 renders', '0.21 s, 142 ms CPU, 750 renders'],
 ];
 
 const cost = [
-  ['None', '0.24 → 0.39', '0.20 → 0.33', '0.36 → 0.54'],
-  ['≈ 1 µs per request', '0.36 → 0.45', '0.33 → 0.39', '0.51 → 0.60'],
-  ['≈ 5 µs per request', '0.89 → 0.72', '0.85 → 0.66', '1.10 → 0.88'],
-  ['≈ 2 µs per memo', '0.50 → 0.53', '0.47 → 0.50', '0.65 → 0.67'],
+  ['None', '0.24 → 0.36', '0.20 → 0.32', '0.36 → 0.47'],
+  ['≈ 1 µs per request', '0.37 → 0.43', '0.34 → 0.36', '0.50 → 0.54'],
+  ['≈ 5 µs per request', '0.88 → 0.68', '0.89 → 0.61', '1.06 → 0.82'],
+  ['≈ 2 µs per memo', '0.49 → 0.50', '0.47 → 0.43', '0.63 → 0.60'],
+];
+
+const userCache = [
+  ['Userland Map cache: build a string key, miss, store, then hit on retry', '≈ 0.4 µs'],
+  ['#33 saving and restoring the row (estimate from a CPU profile)', '≈ 0.5 µs on updates, ≈ 0.9 µs on first mount'],
+  ['Everything #33 adds, including resumable renders', '≈ 1.4 µs on updates, ≈ 1.9 µs on first mount'],
 ];
 
 function Table({ head, rows }: { head: string[]; rows: string[][] }) {
@@ -64,7 +70,7 @@ export default function Results() {
 }`}</code></pre>
       <ul>
         <li><strong>Latest React:</strong> stuck on the fallback, 73 requests in 1.5 s and climbing.</li>
-        <li><strong>With #33:</strong> shows the profile after 320 ms, with 1 request and 2 renders.</li>
+        <li><strong>With #33:</strong> shows the profile after about 320 ms, with 1 request and 2 renders.</li>
       </ul>
       <p>
         Today this code needs a cache library or a promise passed down from a parent. With #33 the
@@ -88,12 +94,11 @@ export default function Results() {
         work. That flatters the latest React: when it retries, the first request has already
         resolved, so its second request is a free cache hit. Its 128 requests are really 64
         requests and 64 free hits, and the time column shows only #33&apos;s bookkeeping, about
-        2 µs per suspended row. See Cost below for requests and memos that cost something.
+        1–1.5 µs per suspended row. See Cost below for requests and memos that cost something.
       </p>
       <Table head={['Workload', 'Requests', 'Renders', 'Memo computations', 'Time (ms)']} rows={measured} />
       <p className="muted small">
-        Heavy rows do about 5 µs of memo work each. A plain update is 0.02 ms slower; about half of
-        that comes from the resumable renders draft itself.
+        Heavy rows do about 5 µs of memo work each. A plain update takes the same time on both.
       </p>
       <p>
         How it works now: a suspended row&apos;s hooks, memos and compiler cache are saved with the
@@ -104,10 +109,11 @@ export default function Results() {
         cover.
       </p>
       <p>
-        This design is slightly slower than the previous version of #33 (commit f9bf299) when
-        many rows suspend. In my runs, every row suspending went from 0.27 to 0.33 ms per update
-        and first mount from 0.48 to 0.57 ms, for 64 rows. Compiler-memoized rows stayed about
-        the same (0.30 → 0.31 ms). Request, render and memo counts did not change.
+        The first version of this design (commit 506ff00) was slower than the older one (f9bf299)
+        when many rows suspend. The current commit, 068da0b, removes that extra cost. Measured in
+        one run, 64 rows, f9bf299 → 506ff00 → 068da0b: every row suspending took 0.28 → 0.33 →
+        0.28 ms, compiler-memoized rows 0.30 → 0.33 → 0.29 ms, and first mount 0.49 → 0.56 →
+        0.50 ms. Request, render and memo counts are the same on all three.
       </p>
 
       <h2>A search page</h2>
@@ -151,7 +157,7 @@ export default function Results() {
       <h2>Cost</h2>
       <p>
         When nothing is interrupted, saving and finding a suspended row&apos;s state costs about
-        1.5 µs of CPU. In exchange, the row does not make its request or run its memos again on
+        1–1.5 µs of CPU. In exchange, the row does not make its request or run its memos again on
         retry. The table gives each request or memo a real CPU cost. Times are ms per update,
         latest React → #33.
       </p>
@@ -160,9 +166,8 @@ export default function Results() {
         rows={cost}
       />
       <p>
-        #33 breaks even somewhere between 1 and 5 µs of CPU per request. With about 2 µs of memo
-        work per row, about as much as filtering a few hundred items, it is roughly even and still
-        slightly slower. A real <code>fetch()</code> call alone
+        #33 breaks even at about 1.5–2 µs of CPU per request. With about 2 µs of memo work per
+        row, about as much as filtering a few hundred items, it is roughly even. A real <code>fetch()</code> call alone
         costs several µs of CPU before it reaches the network. Nothing is saved unless something
         suspends.
       </p>
@@ -172,15 +177,33 @@ export default function Results() {
         like the Profile example above.
       </p>
       <p className="muted small">
-        Measured in a separate run, medians of 3 runs. Timings move by up to a third between runs
+        Cost table measured in a separate run, medians of 3 runs. Timings move by up to a third between runs
         on the same build, so the break-even is a range, not a point.
+      </p>
+
+      <h2>Compared with a userland cache</h2>
+      <p>
+        If an app already caches its promises, #33 saves no requests and costs a little more CPU.
+        With the same <code>Map</code> cache on both builds, 64 suspending rows took 0.21 ms per
+        update on the latest React and 0.31 ms on #33, with 64 requests on both. #33 ran half as
+        many memos (64 instead of 128).
+      </p>
+      <Table head={['CPU per suspended row', 'Cost']} rows={userCache} />
+      <p>
+        What #33 offers instead is not needing the cache: no keys, no invalidation, no eviction.
+        It also keeps the row&apos;s state and other memos.
+      </p>
+      <p className="muted small">
+        The Map figure is a best case: 64 entries, short keys, no eviction. With 10,000 entries it
+        is about 0.7 µs. The CPU-per-row table was measured for the PR, and the middle row is an
+        estimate from a profile, not a direct measurement.
       </p>
 
       <p className="muted small">
         Tests: 109 tests cover reusing values, and a fuzzer found no wrong screens in 1,800 runs.
         In the full suites, one gated <code>LegacyHidden</code> test fails every time, and also
         fails with resuming turned off. Three other tests failed in some full runs but pass when
-        run alone. The examples on this site run #33 at commit 506ff00.
+        run alone. The examples on this site run #33 at commit 068da0b.
       </p>
     </>
   );
