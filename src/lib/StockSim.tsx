@@ -13,12 +13,14 @@ function Basic() {
   const data = use(apis.basic.fetchThing(1)); // new promise on every retry
   return <p>✅ {data.text}</p>;
 }
-function Child({ promise }: { promise: ReturnType<typeof apis.parentChild.fetchThing> }) {
-  const data = use(promise);
+function Child({ load }: { load: () => ReturnType<typeof apis.parentChild.fetchThing> }) {
+  const data = use(load());
   return <p>✅ {data.text}</p>;
 }
 function Parent() {
-  return <Child promise={apis.parentChild.fetchThing(1)} />; // parent re-runs on every retry
+  // Stock React re-runs the parent on every retry, so each attempt gets a new promise.
+  // The PR build resumes at the child, so the parent passes the request down to keep that.
+  return <Child load={() => apis.parentChild.fetchThing(1)} />;
 }
 function Item({ id }: { id: number }) {
   const data = use(apis.siblings.fetchThing(id));
